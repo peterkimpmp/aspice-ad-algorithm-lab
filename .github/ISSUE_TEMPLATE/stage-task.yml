@@ -1,0 +1,28 @@
+name: Stage task
+description: One unit of work inside a stage (aim for ≤ 4 hours)
+title: "[S?] "
+labels: ["stage-task"]
+body:
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options: [S0, S1, S2, S3, S4, S5, S6, S7]
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and acceptance criterion
+      description: What "done" means, with a number where possible (e.g. RMSE < 0.5 m on run 3).
+    validations:
+      required: true
+  - type: input
+    id: reqs
+    attributes:
+      label: Requirement IDs
+      placeholder: SWR-005, MLR-002
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan (3 bullets max)

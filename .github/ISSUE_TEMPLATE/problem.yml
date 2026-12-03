@@ -1,0 +1,20 @@
+name: Problem report (SUP.9)
+description: Something behaves wrongly — a failing test, a bad metric, a crash
+title: "[problem] "
+labels: ["problem"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened vs what was expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce (command, seed, scenario)
+  - type: textarea
+    id: cause
+    attributes:
+      label: Cause and impact (fill after analysis)
+      description: Which requirements or stages are affected?

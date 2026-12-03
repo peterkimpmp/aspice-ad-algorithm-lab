@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.ipynb_checkpoints/
+# datasets and large artefacts stay out of Git (see docs/datasets-and-licenses.md)
+data/
+outputs/
+*.bag
+*.db3
+*.mcap
+*.pcd
+.env

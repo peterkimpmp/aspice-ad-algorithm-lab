@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adlab"
+version = "0.0.1"
+description = "ASPICE-guided autonomous driving algorithm R&D lab (staged skill tree)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[project.optional-dependencies]
+# Each stage adds only what it needs. Install with: pip install -e ".[dev,s1]"
+dev = ["pytest>=8", "ruff>=0.6"]
+s0 = ["numpy>=1.26", "matplotlib>=3.8"]
+s1 = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8"]
+s2 = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8", "cvxpy>=1.4"]
+sim = ["gymnasium>=0.29", "highway-env>=1.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["req(id): links a test to a requirement ID for tools/trace_check.py"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

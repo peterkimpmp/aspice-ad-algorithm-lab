@@ -1,0 +1,21 @@
+name: Change request (SUP.10)
+description: Change an agreed requirement, interface or plan
+title: "[change] "
+labels: ["change-request"]
+body:
+  - type: input
+    id: items
+    attributes:
+      label: Items affected (IDs or files)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the change is needed
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact analysis (requirements, tests, schedule)
