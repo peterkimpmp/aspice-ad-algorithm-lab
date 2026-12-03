@@ -22,7 +22,9 @@ Links prove traceability, not consistency: ASPICE 4.x states that the existence
 of links does not by itself mean the linked content agrees. Consistency is
 checked by a person in every PR (see the PR template).
 
-Declaring a requirement (in any Markdown file under aspice/ or stages/):
+Declaring a requirement (in any Markdown file under aspice/ or stages/).
+IDs are a type prefix plus three or more digits; the ID must open a level 2–4
+heading (backticks or bold around it are fine):
 
     ### SWR-003 — Pure-pursuit lateral controller
     Derived from: SYS-002
@@ -34,7 +36,8 @@ Linking a test (anywhere under tests/):
     def test_cross_track_error_below_limit(): ...
 
 or a comment / docstring line ``Verifies: SWR-003, SWR-004``.
-A test file that only *mentions* IDs as fixtures opts out with the line
+Commented-out markers do not count (markers are read with ``ast``). A test file
+that only *mentions* IDs as fixtures opts out with its own comment line
 ``# trace-check: ignore-file``.
 
 Fenced code blocks and HTML comments are ignored, so templates can show the
@@ -48,20 +51,25 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 PREFIXES = ("STK", "SG", "SYS", "SWR", "MLR", "DAT", "TC", "SCN")
-ID_RE = r"(?:STK|SG|SYS|SWR|MLR|DAT|TC|SCN)-\d{3}"
-DECL_RE = re.compile(rf"^#{{2,4}}\s+({ID_RE})\b\s*[—:\-]?\s*(.*)$")
-PARENT_RE = re.compile(r"^\s*Derived from:\s*(.+)$", re.IGNORECASE)
-VERIFIES_RE = re.compile(rf"Verifies:\s*((?:{ID_RE})(?:\s*,\s*{ID_RE})*)")
-MARK_RE = re.compile(rf"mark\.req\(\s*['\"]({ID_RE})['\"]\s*\)")
+ID_RE = r"\b(?:STK|SG|SYS|SWR|MLR|DAT|TC|SCN)-\d{3,}\b"
 ANY_ID_RE = re.compile(ID_RE)
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
-IGNORE_MARK = "# trace-check: " + "ignore-file"  # split so this file never matches itself
+HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?[ \t]*$")
+DECL_TEXT_RE = re.compile(rf"^[`*_]*({ID_RE})[`*_]*\s*[—:\-]?\s*(.*)$")
+CLOSING_HASHES_RE = re.compile(r"(?:[ \t]+#+)?[ \t]*$")
+PARENT_RE = re.compile(r"^ {0,3}(?:[-*+][ \t]+)?Derived from:\s*(.+)$", re.IGNORECASE)
+VERIFIES_RE = re.compile(rf"Verifies:\s*((?:{ID_RE})(?:\s*,\s*{ID_RE})*)")
+MARK_FALLBACK_RE = re.compile(r"mark\.req\(([^)]*)\)")
+FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+INLINE_CODE_RE = re.compile(r"(`+)(.+?)\1")
+# The marker must be its own comment line; the string is split so this file never matches itself.
+IGNORE_RE = re.compile(r"^[ \t]*# trace-check: " + "ignore-file" + r"\b", re.MULTILINE)
 
 PARENT_OF = {
     "SYS": ("STK", "SG"),
@@ -90,15 +98,62 @@ class Report:
     gaps: list[str]
 
 
-def _strip_comments_and_fences(text: str) -> list[str]:
-    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
-    out, in_fence = [], False
-    for line in text.splitlines():
-        if FENCE_RE.match(line):
-            in_fence = not in_fence
+def _read(path: Path, root: Path, errors: list[str]) -> str | None:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        errors.append(f"T0 {path.relative_to(root)} is not UTF-8 — save it as UTF-8")
+        return None
+    return text[1:] if text.startswith("﻿") else text
+
+
+def _drop_comments(line: str, in_comment: bool) -> tuple[str, bool]:
+    """Remove HTML-comment parts of one line; delimiters inside `inline code` do not count."""
+    out: list[str] = []
+    i = 0
+    while i < len(line):
+        if in_comment:
+            j = line.find("-->", i)
+            if j < 0:
+                return "".join(out), True
+            i, in_comment = j + 3, False
             continue
-        out.append("" if in_fence else line)
+        masked = INLINE_CODE_RE.sub(lambda m: " " * len(m.group(0)), line[i:])
+        j = masked.find("<!--")
+        if j < 0:
+            out.append(line[i:])
+            break
+        out.append(line[i : i + j])
+        i, in_comment = i + j + 4, True
+    return "".join(out), in_comment
+
+
+def _visible_lines(text: str) -> list[str]:
+    """Lines as a reader sees them: fenced code and HTML comments blanked, numbering kept."""
+    out: list[str] = []
+    fence: re.Pattern[str] | None = None
+    in_comment = False
+    for line in text.splitlines():
+        if fence is not None:
+            if fence.match(line):
+                fence = None
+            out.append("")
+            continue
+        if not in_comment:
+            m = FENCE_OPEN_RE.match(line)
+            if m:
+                ch, n = m.group(1)[0], len(m.group(1))
+                fence = re.compile(rf"^ {{0,3}}{re.escape(ch)}{{{n},}}[ \t]*$")
+                out.append("")
+                continue
+        visible, in_comment = _drop_comments(line, in_comment)
+        out.append(visible)
     return out
+
+
+def _declaration(heading_text: str) -> tuple[str, str] | None:
+    m = DECL_TEXT_RE.match(CLOSING_HASHES_RE.sub("", heading_text))
+    return (m.group(1), m.group(2).strip()) if m else None
 
 
 def collect_requirements(root: Path, dirs: tuple[str, ...]) -> tuple[dict[str, Requirement], list[str]]:
@@ -109,19 +164,25 @@ def collect_requirements(root: Path, dirs: tuple[str, ...]) -> tuple[dict[str, R
         if not base.exists():
             continue
         for md in sorted(base.rglob("*.md")):
+            text = _read(md, root, errors)
+            if text is None:
+                continue
+            rel = str(md.relative_to(root))
             current: Requirement | None = None
-            for line in _strip_comments_and_fences(md.read_text(encoding="utf-8")):
-                m = DECL_RE.match(line)
-                if m:
-                    rid, title = m.group(1), m.group(2).strip()
-                    rel = str(md.relative_to(root))
-                    if rid in reqs:
-                        errors.append(f"T1 duplicate {rid}: {reqs[rid].source} and {rel}")
-                    current = Requirement(rid, title, rel)
-                    reqs.setdefault(rid, current)
-                    continue
-                if line.startswith("#"):
-                    current = None
+            level = 0
+            for line in _visible_lines(text):
+                h = HEADING_RE.match(line)
+                if h:
+                    lvl = len(h.group(1))
+                    decl = _declaration(h.group(2) or "") if 2 <= lvl <= 4 else None
+                    if decl:
+                        rid, title = decl
+                        if rid in reqs:
+                            errors.append(f"T1 duplicate {rid}: {reqs[rid].source} and {rel}")
+                        current, level = Requirement(rid, title, rel), lvl
+                        reqs.setdefault(rid, current)
+                    elif current is not None and lvl <= level:
+                        current = None  # a sibling or higher heading ends the item; deeper ones belong to it
                     continue
                 p = PARENT_RE.match(line)
                 if p and current is not None:
@@ -129,27 +190,50 @@ def collect_requirements(root: Path, dirs: tuple[str, ...]) -> tuple[dict[str, R
     return reqs, errors
 
 
-def collect_test_links(root: Path, test_dir: str) -> dict[str, list[str]]:
+def _marker_ids(text: str) -> set[str]:
+    """IDs passed to pytest.mark.req(...) — parsed with ast, so commented-out markers do not count."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        code_lines = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("#"))
+        return {i for args in MARK_FALLBACK_RE.findall(code_lines) for i in ANY_ID_RE.findall(args)}
+    ids: set[str] = set()
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "req"):
+            continue
+        owner = node.func.value
+        if (isinstance(owner, ast.Attribute) and owner.attr == "mark") or (
+            isinstance(owner, ast.Name) and owner.id == "mark"
+        ):
+            for arg in node.args:
+                if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                    ids.update(ANY_ID_RE.findall(arg.value))
+    return ids
+
+
+def collect_test_links(root: Path, test_dir: str) -> tuple[dict[str, list[str]], list[str]]:
     links: dict[str, list[str]] = {}
+    errors: list[str] = []
     base = root / test_dir
     if not base.exists():
-        return links
+        return links, errors
     for py in sorted(base.rglob("*.py")):
-        text = py.read_text(encoding="utf-8")
-        if IGNORE_MARK in text:
+        text = _read(py, root, errors)
+        if text is None or IGNORE_RE.search(text):
             continue
-        found = set(MARK_RE.findall(text))
+        found = _marker_ids(text)
         for group in VERIFIES_RE.findall(text):
             found.update(ANY_ID_RE.findall(group))
         for rid in found:
             links.setdefault(rid, []).append(str(py.relative_to(root)))
-    return links
+    return links, errors
 
 
 def check(root: Path, req_dirs: tuple[str, ...] = ("aspice", "stages"), test_dir: str = "tests") -> Report:
     reqs, errors = collect_requirements(root, req_dirs)
     gaps: list[str] = []
-    links = collect_test_links(root, test_dir)
+    links, read_errors = collect_test_links(root, test_dir)
+    errors.extend(read_errors)
     for rid, files in links.items():
         if rid not in reqs:
             errors.append(f"T4 dangling test link {rid} in {', '.join(files)}")
@@ -180,7 +264,8 @@ def render_matrix(report: Report) -> str:
     for rid in sorted(report.reqs, key=lambda x: (PREFIXES.index(x.split("-")[0]), x)):
         r = report.reqs[rid]
         tests = "<br>".join(sorted(set(r.tests))) or "—"
-        lines.append(f"| {r.rid} | {r.title} | {', '.join(r.parents) or '—'} | {tests} | {r.source} |")
+        title = r.title.replace("|", "\\|")
+        lines.append(f"| {r.rid} | {title} | {', '.join(r.parents) or '—'} | {tests} | {r.source} |")
     lines += ["", f"Requirements: {len(report.reqs)} · errors: {len(report.errors)} · gaps: {len(report.gaps)}", ""]
     return "\n".join(lines)
 
@@ -203,9 +288,12 @@ def main(argv: list[str] | None = None) -> int:
     for g in report.gaps:
         print(f"{'ERROR' if args.strict else 'GAP  '} {g}")
     if args.write:
-        out = args.root / args.write
+        out = Path(args.write)
+        if not out.is_absolute():
+            out = args.root / out
+        out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render_matrix(report), encoding="utf-8")
-        print(f"wrote {out.relative_to(args.root)}")
+        print(f"wrote {args.write}")
     failed = bool(report.errors) or (args.strict and bool(report.gaps))
     print("result: FAIL" if failed else "result: PASS")
     return 1 if failed else 0
