@@ -13,7 +13,7 @@ dependencies = []
 
 [project.optional-dependencies]
 # Each stage adds only what it needs. Install with: pip install -e ".[dev,s1]"
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff==0.17.6"]  # same ruff as CI, so local and CI agree
 s0 = ["numpy>=1.26", "matplotlib>=3.8"]
 s1 = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8"]
 s2 = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8", "cvxpy>=1.4"]

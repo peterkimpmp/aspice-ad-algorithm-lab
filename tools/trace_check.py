@@ -104,7 +104,7 @@ def _read(path: Path, root: Path, errors: list[str]) -> str | None:
     except UnicodeDecodeError:
         errors.append(f"T0 {path.relative_to(root)} is not UTF-8 — save it as UTF-8")
         return None
-    return text[1:] if text.startswith("﻿") else text
+    return text.removeprefix("\ufeff")
 
 
 def _drop_comments(line: str, in_comment: bool) -> tuple[str, bool]:
