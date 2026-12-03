@@ -26,6 +26,7 @@ flowchart LR
 | What data may be used | [docs/datasets-and-licenses.md](docs/datasets-and-licenses.md) |
 | How to contribute a change | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Papers and venues | [docs/reading-list.md](docs/reading-list.md) |
+| The backlog: epics, missions, labels | [docs/backlog.md](docs/backlog.md) · [board](https://github.com/users/peterkimpmp/projects/3) |
 
 ## Status
 
@@ -40,13 +41,25 @@ flowchart LR
 | [S6 Closed-loop scenarios](stages/S6-closed-loop-scenarios/README.md) | scenario-based testing · assurance | locked | — |
 | [S7 LLM agent capstone](stages/S7-llm-agent-capstone/README.md) | AD data agents & evaluation | locked | — |
 
+## Epics (short missions)
+
+Three product goals run alongside the stages and feed one another: campaigns
+produce logs, triage explains failures, and the spec agent traces them back to
+requirements. See [docs/backlog.md](docs/backlog.md).
+
+| Epic | Question it answers | MVP mission | Status |
+|---|---|---|---|
+| [A · Failure-triage agent](https://github.com/peterkimpmp/aspice-ad-algorithm-lab/issues/6) | Why did this run fail, and can an agent say so as well as a person? | M1 · 9 Dec 2026 | ▶ next |
+| [B · Virtual validation](https://github.com/peterkimpmp/aspice-ad-algorithm-lab/issues/7) | Does a change make any scenario family worse? | M2 · 10 Jan 2027 | planned |
+| [C · Spec-grounded agent](https://github.com/peterkimpmp/aspice-ad-algorithm-lab/issues/8) | Which requirement covers this, and can every sentence be checked? | M3 · 31 Jan 2027 | planned |
+
 ## Week 0 — start here
 
 1. Accept the repository invitation; clone; `python -m venv .venv && source .venv/bin/activate`.
 2. `pip install -e ".[dev,s0]"` then `pytest -q` and `python tools/trace_check.py` — both should pass.
 3. Check `git config user.email` is linked to your GitHub account (otherwise your commits will not show on your profile).
 4. Read [docs/skill-tree.md](docs/skill-tree.md) and the [S0 README](stages/S0-foundations/README.md); fill `aspice/00-project-plan.md`.
-5. Open your first issue from the *Stage task* form and your first PR.
+5. Open the [board](https://github.com/users/peterkimpmp/projects/3), take issue #1, then the M1 features (#9–#12), one PR each.
 
 ## Repository map
 

@@ -8,8 +8,8 @@ process is learned by doing it, not by reading about it.
 
 ## The loop
 
-1. **Pick or open an issue** with the *Stage task* template. One issue ≈ ≤ 4 hours.
-2. **Branch** from `main`: `s<stage>/<short-topic>` (e.g. `s1/ekf-gnss-imu`).
+1. **Pick an issue from the [board](https://github.com/users/peterkimpmp/projects/3)**, either a stage task or an epic feature, or open one with the *Stage task* or *Feature* form. Stage tasks aim for ≤ 4 hours; features are `size:S` (≤ 4 h) or `size:M` (≤ 8 h). See [docs/backlog.md](docs/backlog.md).
+2. **Branch** from `main`: `s<stage>/<short-topic>` (e.g. `s1/ekf-gnss-imu`), or `<feature>/<short-topic>` for epic work (e.g. `a1/episode-logger`).
 3. **Write the requirement first** (Stage 1 onward) in the stage's
    `requirements.md`, then the test that verifies it, then the code.
 4. **Commit small** with a clear message: `s1: add EKF predict step (SWR-012)`.
@@ -32,7 +32,8 @@ git config user.email        # must be an address listed at github.com/settings/
 ## Weekly report (every Sunday)
 
 Add `progress/YYYY-MM-DD.md` with four lines — done · rhythm kept · blocked ·
-next week. Post only the link in the chat.
+next week. Post only the link in the chat. Questions about a task go in that
+issue as a comment, so the answer stays with the work.
 
 ## Ground rules
 

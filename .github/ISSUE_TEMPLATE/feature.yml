@@ -1,0 +1,40 @@
+name: Feature
+description: A slice of an epic that fits in one mission (size S or M)
+title: "[A?] "
+labels: ["feature"]
+body:
+  - type: input
+    id: epic
+    attributes:
+      label: Epic
+      placeholder: "#6"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and acceptance
+      description: What "done" means, with a number where possible.
+    validations:
+      required: true
+  - type: input
+    id: reqs
+    attributes:
+      label: Requirement IDs to add
+      placeholder: DAT-001, MLR-002
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions to answer before coding
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options: ["S (≤ 4 h)", "M (≤ 8 h)"]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence in the PR
+      placeholder: results table · command that regenerates it · model name and date

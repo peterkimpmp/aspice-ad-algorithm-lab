@@ -1,0 +1,47 @@
+name: Epic
+description: A product goal that spans missions — hypothesis first, features as sub-issues
+title: "[Epic ?] "
+labels: ["epic"]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The problem in the field this epic answers, in three sentences or fewer.
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: For <who>, <solution> will <measurable effect>. Unlike <current way>, it <difference>.
+    validations:
+      required: true
+  - type: textarea
+    id: indicators
+    attributes:
+      label: Leading indicators
+      description: What you will measure early to know whether the hypothesis holds. Measured, not promised.
+    validations:
+      required: true
+  - type: textarea
+    id: mvp
+    attributes:
+      label: MVP and mission
+      description: The smallest end-to-end slice, the mission milestone it belongs to, and its due date.
+    validations:
+      required: true
+  - type: textarea
+    id: nfr
+    attributes:
+      label: Non-functional requirements
+      placeholder: laptop CPU · licence-clean data · reproducible with one command
+  - type: textarea
+    id: trains
+    attributes:
+      label: What this epic trains
+      description: Domain knowledge and technical skills, matching the domain:* and tech:* labels.
+  - type: textarea
+    id: out
+    attributes:
+      label: Out of scope
