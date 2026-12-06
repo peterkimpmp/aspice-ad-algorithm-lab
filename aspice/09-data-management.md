@@ -4,9 +4,9 @@
      lifecycle status of each data set (raw → curated → split → frozen),
      quality checks, and how you looked for bias across ODD slices. -->
 
-| Data set                          | Source / licence                                              | Status                                                   | Quality checks                                                                    | Bias check                                                                                                                 |
-| --------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| A1 highway and merge episode logs | Generated locally using HighwayEnv (MIT); no external dataset | Planned; raw logs will remain under git-ignored outputs/ | Schema validation, step/summary counts, deterministic replay, failure-label tests | Report counts by environment, seed, and failure type; simple-policy simulation is not representative of real-world driving |
+| Data set                          | Source / licence                                              | Status                                                                                          | Quality checks                                                                    | Bias check                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| A1 highway and merge episode logs | Generated locally using HighwayEnv (MIT); no external dataset | Collected: 200 complete episodes; raw logs retained locally under outputs/triage-acceptance-01/ | Schema validation, step/summary counts, deterministic replay, failure-label tests | Report counts by environment, seed, and failure type; simple-policy simulation is not representative of real-world driving |
 
 ## Collection scope
 
@@ -150,3 +150,52 @@ remains a separate simulator signal.
 - Collect both environments and report complete episodes and failures
   by environment and label, with at least 20 distinct complete failed episodes.
 - Report incomplete runs and observed coverage limitations alongside results.
+
+## A1 acceptance collection evidence
+
+- Collector commit: `f8c3ed1b106b79695fb821c7de03272365501fca`
+- Working tree at collection: clean (`git_dirty=false`)
+- Policy: seeded uniform random actions
+- Environment versions: `highway-v0`, `merge-v1`
+- Packages: highway-env 1.12.2, gymnasium 1.4.0
+- Full runtime versions and configuration are recorded in local logs.
+- Output: `outputs/triage-acceptance-01/` (git-ignored)
+
+### Collection command
+
+```bash
+python -m adlab.triage.collect --episodes 200 --seed 0 --output outputs/triage-acceptance-01
+```
+
+Run from the repository root with the simulation dependencies installed.
+Use a new output directory when repeating the command; existing logs
+are not overwritten.
+
+### Results
+
+| Environment | Complete | Incomplete | Failed episodes | Collision | Near miss | Off-road | Stalled |
+| ----------- | -------- | ---------- | --------------- | --------- | --------- | -------- | ------- |
+| highway-v0  | 100      | 0          | 99              | 95        | 73        | 0        | 0       |
+| merge-v1    | 100      | 0          | 88              | 81        | 68        | 0        | 0       |
+| Total       | 200      | 0          | 187             | 176       | 141       | 0        | 0       |
+
+The minimum of 20 distinct complete failed episodes was met.
+Labels overlap; each episode is counted once in the failed-episode total
+and at most once per label.
+
+### Verification and limitations
+
+- Local suite: 49 tests passed; Ruff passed; strict traceability check passed.
+- Replay tests compared complete records from two runs with seed 0
+  for each environment in the same installed software environment.
+  All 200 collected episodes were not individually replay-verified.
+- Initial and post-action states are sampled at the environment-step rate;
+  transient events between samples may be missed.
+- TTC is a same-lane longitudinal approximation and does not cover all
+  merging or cross-lane conflicts.
+- Off-road and stalled labels have unit-test coverage but were not observed
+  in this collection.
+- These results describe a random-policy collection, not driving-model
+  performance or real-world failure rates.
+- Highway uses even episode seeds and merge uses odd episode seeds
+  in this collection; this is not a paired comparison between environments.
