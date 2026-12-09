@@ -1,0 +1,58 @@
+{
+  "first_count": 20,
+  "review_count": 10,
+  "independent_blind_repeat": false,
+  "method": "Unweighted Cohen's kappa; missing values excluded per field; uncertain is a category.",
+  "input_sha256": {
+    "first-pass.jsonl": "d265fbe23725bbaa4f7374875da5828bd0c47f4cc0970bfa3926ae4af7323b4f",
+    "ai-assisted/ai-assisted-review.jsonl": "23dc94309749d6ad4c73b09b21a7e8f2a26c462b7054c8e67fa43ef12f0fca07"
+  },
+  "primary_factor": {
+    "valid_pairs": 10,
+    "matches": 8,
+    "observed_agreement": 0.8,
+    "expected_agreement": 0.44,
+    "kappa": 0.6428571428571429,
+    "kappa_undefined_reason": null,
+    "first_category_counts": {
+      "ego_lane_change_conflict": 3,
+      "longitudinal_closing": 7
+    },
+    "review_category_counts": {
+      "ego_lane_change_conflict": 3,
+      "longitudinal_closing": 5,
+      "uncertain": 2
+    },
+    "excluded_ids": [],
+    "disagreements": [
+      {
+        "episode_id": "episode-000127",
+        "first": "longitudinal_closing",
+        "review": "uncertain"
+      },
+      {
+        "episode_id": "episode-000065",
+        "first": "longitudinal_closing",
+        "review": "uncertain"
+      }
+    ]
+  },
+  "failure_type": {
+    "valid_pairs": 9,
+    "matches": 9,
+    "observed_agreement": 1.0,
+    "expected_agreement": 1.0,
+    "kappa": null,
+    "kappa_undefined_reason": "expected_agreement_equals_one",
+    "first_category_counts": {
+      "collision": 9
+    },
+    "review_category_counts": {
+      "collision": 9
+    },
+    "excluded_ids": [
+      "episode-000065"
+    ],
+    "disagreements": []
+  }
+}

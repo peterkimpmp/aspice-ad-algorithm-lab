@@ -1,0 +1,29 @@
+{
+  "manifest_version": "0.1",
+  "collection_id": "triage-acceptance-01",
+  "selected_at": "2026-12-09T14:11:05.243375+09:00",
+  "selection_method": "Purposive selection of relatively clear cases requested by the user; not a random sample of the 20 episodes.",
+  "selection_basis": "Exclude uncertain and substantially competing explanations; prioritize clear observed interactions.",
+  "shuffle_seed": 42,
+  "presentation_order": [
+    "episode-000127",
+    "episode-000065",
+    "episode-000159",
+    "episode-000069",
+    "episode-000009",
+    "episode-000034",
+    "episode-000171",
+    "episode-000006",
+    "episode-000011",
+    "episode-000026"
+  ],
+  "first_pass_sha256_at_selection": "78d12b0f4336d3f59ea3d265e9eceb7c54a13721a61fd01490e703bafc44e9a5",
+  "first_pass_frozen": false,
+  "repeat_eligible_after": null,
+  "timing_rule": "Start at least 24 hours after first-pass review is completed and the first-pass labels and guide are frozen.",
+  "limitations": [
+    "Easy-case selection can inflate agreement; results cannot represent all 20 episodes or the full collection.",
+    "First-pass labels were AI-generated proposals adopted by the user; repeat judgments should be made without prior labels or AI analysis."
+  ],
+  "protocol_deviation": "The existing guide specifies random selection of 10 assessable cases. User requested purposive easy-case selection; document this change before freezing the protocol."
+}

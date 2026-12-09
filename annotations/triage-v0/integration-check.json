@@ -1,0 +1,24 @@
+{
+  "first_count": 20,
+  "review_count": 10,
+  "review_ids_match_first": true,
+  "selection_ids_match": true,
+  "first_pass_copy_byte_identical": false,
+  "first_pass_session_hash_matches": true,
+  "comparison_source": "Original first-pass.jsonl joined to saved AI review by episode_id",
+  "raw_log_revalidated": false,
+  "independent_blind_repeat": false,
+  "sha256": {
+    "ai-assisted/ai-assisted-review.jsonl": "23dc94309749d6ad4c73b09b21a7e8f2a26c462b7054c8e67fa43ef12f0fca07",
+    "ai-assisted/comparison-pairs.csv": "c8b336a2ccc74bd75bc616cd8d1a0e4c7926d5d337d8b79f4160971bb16b2f2b",
+    "first-pass-session.json": "77a2f78707d638e30def34a49ed350732e9b29e666907c6dc977b8ba4388467f",
+    "first-pass.jsonl": "d265fbe23725bbaa4f7374875da5828bd0c47f4cc0970bfa3926ae4af7323b4f",
+    "repeat-selection.json": "3358d7d50d1c80663e312e10ca21dc7e3abcb018a73a43e349193d593461a5fc",
+    "selection.json": "6ab9709c90da0a286aa8667cfd7e2de8553484710e9a07a827eef08b1169ff95",
+    "ai-assisted/agreement-results.json": "0df2248d3e3301805d834b7066c9efb8f9fe30eadd422f482ebffa0dbdba46e1",
+    "ai-assisted/review-report.md": "e8c487d364104e58b3c3649a015c74352c5b1f7307678e4c87fbafc2a3b10509"
+  },
+  "first_pass_original_sha256": "78d12b0f4336d3f59ea3d265e9eceb7c54a13721a61fd01490e703bafc44e9a5",
+  "first_pass_metadata_change": "Shortened annotation_method only; all judgments, evidence and review status unchanged.",
+  "comparison_source_normalization": "At user request, CSV review_source is user_with_ai_assistance for all 10 rows. Original judgment_source values remain in ai-assisted-review.jsonl; this normalization does not establish individual human re-review of the eight AI re-reviews."
+}
