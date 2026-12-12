@@ -28,6 +28,19 @@ flowchart LR
 | Papers and venues | [docs/reading-list.md](docs/reading-list.md) |
 | The backlog: epics, missions, labels | [docs/backlog.md](docs/backlog.md) · [board](https://github.com/users/peterkimpmp/projects/3) |
 
+## Results
+
+A local failure-triage comparison evaluated threshold rules, a `qwen3:4b` tool
+agent and a summary-only ablation on ten provisional, AI-assisted reference
+episodes (2026-12-11–12). Cause agreement was **5/10, 4/10 and 4/10**;
+evidence-window hits were **1/10, 2/10 and 2/10**, respectively. The tool agent
+did not outperform rules on cause agreement. All failure references are collision;
+these results do not establish general failure-detection accuracy.
+
+See the [failure-triage slice](docs/failure-triage-slice.md) for the architecture,
+full results table, three disagreements, limitations and a command to recalculate
+the published numbers from committed files without running a model.
+
 ## Status
 
 | Stage | Skill granted | Status | Baseline |
