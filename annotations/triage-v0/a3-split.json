@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "seed": 11,
+  "method": "Per-environment SHA-256(seed:episode_id) rank; first five development, next five evaluation",
+  "reference_sha256": "d265fbe23725bbaa4f7374875da5828bd0c47f4cc0970bfa3926ae4af7323b4f",
+  "reference_status": "provisional_ai_assisted",
+  "prior_exposure": "All 20 episodes previously inspected; evaluation is exploratory, not unseen",
+  "development_ids": [
+    "episode-000006",
+    "episode-000174",
+    "episode-000162",
+    "episode-000034",
+    "episode-000028",
+    "episode-000065",
+    "episode-000009",
+    "episode-000069",
+    "episode-000171",
+    "episode-000147"
+  ],
+  "evaluation_ids": [
+    "episode-000026",
+    "episode-000190",
+    "episode-000062",
+    "episode-000056",
+    "episode-000070",
+    "episode-000127",
+    "episode-000027",
+    "episode-000011",
+    "episode-000177",
+    "episode-000159"
+  ]
+}

@@ -1,0 +1,1091 @@
+{
+  "rules": {
+    "runs_expected": 10,
+    "invalid_or_missing_ids": [],
+    "failure_type": {
+      "row_labels": [
+        "collision",
+        "off_road",
+        "near_miss",
+        "stalled"
+      ],
+      "column_labels": [
+        "collision",
+        "off_road",
+        "near_miss",
+        "stalled",
+        "invalid_or_abstention"
+      ],
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "collision": {
+          "support": 10,
+          "f1": 1.0
+        },
+        "off_road": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "near_miss": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "stalled": {
+          "support": 0,
+          "f1": 0.0
+        }
+      },
+      "macro_f1": 0.25,
+      "supported_class_macro_f1": 1.0,
+      "valid_references": 10
+    },
+    "likely_cause": {
+      "row_labels": [
+        "longitudinal_closing",
+        "ego_lane_change_conflict",
+        "other_vehicle_path_conflict",
+        "road_boundary_conflict",
+        "sustained_low_speed",
+        "uncertain"
+      ],
+      "column_labels": [
+        "longitudinal_closing",
+        "ego_lane_change_conflict",
+        "other_vehicle_path_conflict",
+        "road_boundary_conflict",
+        "sustained_low_speed",
+        "uncertain",
+        "invalid_or_abstention"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "longitudinal_closing": {
+          "support": 5,
+          "f1": 0.5714285714285714
+        },
+        "ego_lane_change_conflict": {
+          "support": 2,
+          "f1": 0.0
+        },
+        "other_vehicle_path_conflict": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "road_boundary_conflict": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "sustained_low_speed": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "uncertain": {
+          "support": 3,
+          "f1": 0.5454545454545454
+        }
+      },
+      "macro_f1": 0.18614718614718614,
+      "supported_class_macro_f1": 0.3722943722943723,
+      "valid_references": 10
+    },
+    "evidence": {
+      "threshold_iou": 0.5,
+      "hits": 1,
+      "denominator": 10,
+      "hit_rate": 0.1
+    },
+    "excluded_reference_ids": {
+      "failure_type": [],
+      "likely_cause": [],
+      "evidence": []
+    },
+    "accounting": {
+      "latency_s": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 0.012645043927477673,
+        "mean_known": 0.0012645043927477673
+      },
+      "cost_usd": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 0.0,
+        "mean_known": 0.0
+      },
+      "input_tokens": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 0,
+        "mean_known": 0.0
+      },
+      "output_tokens": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 0,
+        "mean_known": 0.0
+      }
+    },
+    "details": [
+      {
+        "episode_id": "episode-000026",
+        "reference_failure": "collision",
+        "reference_cause": "ego_lane_change_conflict",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "uncertain",
+          "evidence": [
+            4.0,
+            9.0
+          ]
+        },
+        "evidence_iou": 0.4,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000190",
+        "reference_failure": "collision",
+        "reference_cause": "uncertain",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "uncertain",
+          "evidence": [
+            0,
+            3.0
+          ]
+        },
+        "evidence_iou": 0.3333333333333333,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000062",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "uncertain",
+          "evidence": [
+            20.0,
+            25.0
+          ]
+        },
+        "evidence_iou": 0.4,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000056",
+        "reference_failure": "collision",
+        "reference_cause": "uncertain",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "uncertain",
+          "evidence": [
+            22.0,
+            27.0
+          ]
+        },
+        "evidence_iou": 0.4,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000070",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "uncertain",
+          "evidence": [
+            1.0,
+            6.0
+          ]
+        },
+        "evidence_iou": 0.4,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000127",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            1.0,
+            6.0
+          ]
+        },
+        "evidence_iou": 0.4,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000027",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "uncertain",
+          "evidence": [
+            5.0,
+            10.0
+          ]
+        },
+        "evidence_iou": 0.4,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000011",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            3.0,
+            8.0
+          ]
+        },
+        "evidence_iou": 1.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000177",
+        "reference_failure": "collision",
+        "reference_cause": "uncertain",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "uncertain",
+          "evidence": [
+            3.0,
+            8.0
+          ]
+        },
+        "evidence_iou": 0.4,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000159",
+        "reference_failure": "collision",
+        "reference_cause": "ego_lane_change_conflict",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "uncertain",
+          "evidence": [
+            4.0,
+            9.0
+          ]
+        },
+        "evidence_iou": 0.4,
+        "run_status": "ok"
+      }
+    ]
+  },
+  "tools": {
+    "runs_expected": 10,
+    "invalid_or_missing_ids": [],
+    "failure_type": {
+      "row_labels": [
+        "collision",
+        "off_road",
+        "near_miss",
+        "stalled"
+      ],
+      "column_labels": [
+        "collision",
+        "off_road",
+        "near_miss",
+        "stalled",
+        "invalid_or_abstention"
+      ],
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "collision": {
+          "support": 10,
+          "f1": 0.9473684210526315
+        },
+        "off_road": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "near_miss": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "stalled": {
+          "support": 0,
+          "f1": 0.0
+        }
+      },
+      "macro_f1": 0.23684210526315788,
+      "supported_class_macro_f1": 0.9473684210526315,
+      "valid_references": 10
+    },
+    "likely_cause": {
+      "row_labels": [
+        "longitudinal_closing",
+        "ego_lane_change_conflict",
+        "other_vehicle_path_conflict",
+        "road_boundary_conflict",
+        "sustained_low_speed",
+        "uncertain"
+      ],
+      "column_labels": [
+        "longitudinal_closing",
+        "ego_lane_change_conflict",
+        "other_vehicle_path_conflict",
+        "road_boundary_conflict",
+        "sustained_low_speed",
+        "uncertain",
+        "invalid_or_abstention"
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "longitudinal_closing": {
+          "support": 5,
+          "f1": 0.5454545454545454
+        },
+        "ego_lane_change_conflict": {
+          "support": 2,
+          "f1": 0.4
+        },
+        "other_vehicle_path_conflict": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "road_boundary_conflict": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "sustained_low_speed": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "uncertain": {
+          "support": 3,
+          "f1": 0.0
+        }
+      },
+      "macro_f1": 0.15757575757575756,
+      "supported_class_macro_f1": 0.3151515151515151,
+      "valid_references": 10
+    },
+    "evidence": {
+      "threshold_iou": 0.5,
+      "hits": 2,
+      "denominator": 10,
+      "hit_rate": 0.2
+    },
+    "excluded_reference_ids": {
+      "failure_type": [],
+      "likely_cause": [],
+      "evidence": []
+    },
+    "accounting": {
+      "latency_s": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 523.9414057489776,
+        "mean_known": 52.394140574897754
+      },
+      "cost_usd": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 0.0,
+        "mean_known": 0.0
+      },
+      "input_tokens": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 133879,
+        "mean_known": 13387.9
+      },
+      "output_tokens": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 847,
+        "mean_known": 84.7
+      }
+    },
+    "details": [
+      {
+        "episode_id": "episode-000026",
+        "reference_failure": "collision",
+        "reference_cause": "ego_lane_change_conflict",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "ego_lane_change_conflict",
+          "evidence": [
+            8.0,
+            9.0
+          ]
+        },
+        "evidence_iou": 0.5,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000190",
+        "reference_failure": "collision",
+        "reference_cause": "uncertain",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "ego_lane_change_conflict",
+          "evidence": [
+            1.0,
+            2.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000062",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "ego_lane_change_conflict",
+          "evidence": [
+            22.0,
+            23.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000056",
+        "reference_failure": "collision",
+        "reference_cause": "uncertain",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            26.0,
+            27.0
+          ]
+        },
+        "evidence_iou": 0.5,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000070",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "stalled",
+          "likely_cause": "sustained_low_speed",
+          "evidence": [
+            1.0,
+            2.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000127",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            0.0,
+            1.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000027",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            0.0,
+            1.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000011",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            1.0,
+            2.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000177",
+        "reference_failure": "collision",
+        "reference_cause": "uncertain",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            1.0,
+            2.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000159",
+        "reference_failure": "collision",
+        "reference_cause": "ego_lane_change_conflict",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            2.0,
+            3.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      }
+    ]
+  },
+  "summary_only": {
+    "runs_expected": 10,
+    "invalid_or_missing_ids": [],
+    "failure_type": {
+      "row_labels": [
+        "collision",
+        "off_road",
+        "near_miss",
+        "stalled"
+      ],
+      "column_labels": [
+        "collision",
+        "off_road",
+        "near_miss",
+        "stalled",
+        "invalid_or_abstention"
+      ],
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "collision": {
+          "support": 10,
+          "f1": 1.0
+        },
+        "off_road": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "near_miss": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "stalled": {
+          "support": 0,
+          "f1": 0.0
+        }
+      },
+      "macro_f1": 0.25,
+      "supported_class_macro_f1": 1.0,
+      "valid_references": 10
+    },
+    "likely_cause": {
+      "row_labels": [
+        "longitudinal_closing",
+        "ego_lane_change_conflict",
+        "other_vehicle_path_conflict",
+        "road_boundary_conflict",
+        "sustained_low_speed",
+        "uncertain"
+      ],
+      "column_labels": [
+        "longitudinal_closing",
+        "ego_lane_change_conflict",
+        "other_vehicle_path_conflict",
+        "road_boundary_conflict",
+        "sustained_low_speed",
+        "uncertain",
+        "invalid_or_abstention"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "longitudinal_closing": {
+          "support": 5,
+          "f1": 0.5714285714285714
+        },
+        "ego_lane_change_conflict": {
+          "support": 2,
+          "f1": 0.0
+        },
+        "other_vehicle_path_conflict": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "road_boundary_conflict": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "sustained_low_speed": {
+          "support": 0,
+          "f1": 0.0
+        },
+        "uncertain": {
+          "support": 3,
+          "f1": 0.0
+        }
+      },
+      "macro_f1": 0.09523809523809523,
+      "supported_class_macro_f1": 0.19047619047619047,
+      "valid_references": 10
+    },
+    "evidence": {
+      "threshold_iou": 0.5,
+      "hits": 2,
+      "denominator": 10,
+      "hit_rate": 0.2
+    },
+    "excluded_reference_ids": {
+      "failure_type": [],
+      "likely_cause": [],
+      "evidence": []
+    },
+    "accounting": {
+      "latency_s": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 30.11342870799126,
+        "mean_known": 3.011342870799126
+      },
+      "cost_usd": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 0.0,
+        "mean_known": 0.0
+      },
+      "input_tokens": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 9676,
+        "mean_known": 967.6
+      },
+      "output_tokens": {
+        "known_runs": 10,
+        "unknown_runs": 0,
+        "total": 391,
+        "mean_known": 39.1
+      }
+    },
+    "details": [
+      {
+        "episode_id": "episode-000026",
+        "reference_failure": "collision",
+        "reference_cause": "ego_lane_change_conflict",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            0.0,
+            9.0
+          ]
+        },
+        "evidence_iou": 0.2222222222222222,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000190",
+        "reference_failure": "collision",
+        "reference_cause": "uncertain",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            1.0,
+            3.0
+          ]
+        },
+        "evidence_iou": 0.5,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000062",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            1.0,
+            2.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000056",
+        "reference_failure": "collision",
+        "reference_cause": "uncertain",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            0.0,
+            27.0
+          ]
+        },
+        "evidence_iou": 0.07407407407407407,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000070",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "sustained_low_speed",
+          "evidence": [
+            3.0,
+            4.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000127",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            2.0,
+            3.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000027",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            2.0,
+            3.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000011",
+        "reference_failure": "collision",
+        "reference_cause": "longitudinal_closing",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            1.0,
+            2.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000177",
+        "reference_failure": "collision",
+        "reference_cause": "uncertain",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            6.0,
+            7.0
+          ]
+        },
+        "evidence_iou": 0.5,
+        "run_status": "ok"
+      },
+      {
+        "episode_id": "episode-000159",
+        "reference_failure": "collision",
+        "reference_cause": "ego_lane_change_conflict",
+        "prediction": {
+          "failure_type": "collision",
+          "likely_cause": "longitudinal_closing",
+          "evidence": [
+            2.0,
+            3.0
+          ]
+        },
+        "evidence_iou": 0.0,
+        "run_status": "ok"
+      }
+    ]
+  }
+}

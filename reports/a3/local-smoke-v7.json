@@ -1,0 +1,145 @@
+{
+  "purpose": "development protocol smoke checks, not accuracy evaluation",
+  "runs": [
+    {
+      "artifact": "outputs/a3-local-smoke-v7.json",
+      "artifact_sha256": "0de5580b38c0cebcadf9994338ef629f85877c6e0edc38c88dfc70e603cf506f",
+      "executed_at": "2026-12-10T23:48:18.611524+09:00",
+      "model": "qwen3:4b",
+      "settings": {
+        "tool_protocol": "schema-constrained window-menu workflow v2",
+        "think": false,
+        "temperature": 0,
+        "seed": 11,
+        "num_ctx": 32768
+      },
+      "episode_id": "episode-000006",
+      "method": "tools",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "failure_type": "collision",
+        "likely_cause": "longitudinal_closing",
+        "evidence": [
+          31.0,
+          32.0
+        ]
+      },
+      "latency_s": 114.16129187500337,
+      "cost_usd": 0.0,
+      "tool_calls": [
+        {
+          "name": "get_episode_summary",
+          "arguments": {},
+          "status": "ok"
+        },
+        {
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 31.0,
+            "t_end": 32.0
+          },
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "artifact": "outputs/a3-local-smoke-v7.json",
+      "artifact_sha256": "0de5580b38c0cebcadf9994338ef629f85877c6e0edc38c88dfc70e603cf506f",
+      "executed_at": "2026-12-10T23:48:18.611524+09:00",
+      "model": "qwen3:4b",
+      "settings": {
+        "tool_protocol": "schema-constrained window-menu workflow v2",
+        "think": false,
+        "temperature": 0,
+        "seed": 11,
+        "num_ctx": 32768
+      },
+      "episode_id": "episode-000006",
+      "method": "summary_only",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "failure_type": "collision",
+        "likely_cause": "longitudinal_closing",
+        "evidence": [
+          1.0,
+          32.0
+        ]
+      },
+      "latency_s": 2.457104540982982,
+      "cost_usd": 0.0,
+      "tool_calls": []
+    },
+    {
+      "artifact": "outputs/a3-local-smoke-v7-merge.json",
+      "artifact_sha256": "f5e2039c0583a671bdebdc75acc8a4bc2c7162a8f791117ec04ad6ed28773f7e",
+      "executed_at": "2026-12-11T17:19:46.734702+09:00",
+      "model": "qwen3:4b",
+      "settings": {
+        "tool_protocol": "schema-constrained window-menu workflow v2",
+        "think": false,
+        "temperature": 0,
+        "seed": 11,
+        "num_ctx": 32768
+      },
+      "episode_id": "episode-000009",
+      "method": "tools",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "failure_type": "collision",
+        "likely_cause": "longitudinal_closing",
+        "evidence": [
+          0.0,
+          1.0
+        ]
+      },
+      "latency_s": 16.433493249991443,
+      "cost_usd": 0.0,
+      "tool_calls": [
+        {
+          "name": "get_episode_summary",
+          "arguments": {},
+          "status": "ok"
+        },
+        {
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 0.0,
+            "t_end": 1.0
+          },
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "artifact": "outputs/a3-local-smoke-v7-merge.json",
+      "artifact_sha256": "f5e2039c0583a671bdebdc75acc8a4bc2c7162a8f791117ec04ad6ed28773f7e",
+      "executed_at": "2026-12-11T17:19:46.734702+09:00",
+      "model": "qwen3:4b",
+      "settings": {
+        "tool_protocol": "schema-constrained window-menu workflow v2",
+        "think": false,
+        "temperature": 0,
+        "seed": 11,
+        "num_ctx": 32768
+      },
+      "episode_id": "episode-000009",
+      "method": "summary_only",
+      "status": "ok",
+      "error": null,
+      "prediction": {
+        "failure_type": "collision",
+        "likely_cause": "longitudinal_closing",
+        "evidence": [
+          0.0,
+          7.0
+        ]
+      },
+      "latency_s": 2.181943042000057,
+      "cost_usd": 0.0,
+      "tool_calls": []
+    }
+  ]
+}

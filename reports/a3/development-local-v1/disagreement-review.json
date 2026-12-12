@@ -1,0 +1,1660 @@
+{
+  "reviewed_at": "2026-12-11T22:49:26.106352+09:00",
+  "review_method": "AI-assisted post-prediction development review; not blind or independent human adjudication",
+  "status": "review recommendations recorded; human adjudication pending",
+  "reference_sha256": "d265fbe23725bbaa4f7374875da5828bd0c47f4cc0970bfa3926ae4af7323b4f",
+  "predictions_sha256": "c8e343876a58f9bbe17a8c2f49024a910609c58e2c5bb55653d45afd31d2b42e",
+  "guide_sha256": "36c93ee08bf7943874616bfba1a225472e36c32baa1d6d2883594d3c3be99c32",
+  "policy": "Preserve evaluated references, predictions and evidence intervals. Do not rescore against revised labels in this report.",
+  "limitations": [
+    "Sampled 1-second states do not establish exact contact time or an explicit collision pair.",
+    "Inspected default pre-event windows for four development cases only; no claim of completing all A2 evidence verification or additional failure-type review.",
+    "Evidence-window selection quality and primary-factor correctness are separate."
+  ],
+  "cases": [
+    {
+      "episode_id": "episode-000006",
+      "outcome": "prediction_error",
+      "reference_factor": "ego_lane_change_conflict",
+      "recommended_factor": "ego_lane_change_conflict",
+      "reference_changed": false,
+      "inspected_window_s": [
+        27,
+        32
+      ],
+      "observation_sha256": "c1cc23df34bdeec76812925e221856866b4fbe438faa714678ffb599266cd672",
+      "rationale": "At 31 s, vehicle-0000 is 3.412 m behind ego in lane 2 and travels at 21.277 m/s versus ego 20.000 m/s. Ego moves from lane 1 (y=3.999 m) to lane 2 (y=6.950 m) over 31–32 s; both vehicles are first recorded crashed at 32 s. This supports ego lateral conflict rather than ego closing on a slower leader.",
+      "evidence": [
+        {
+          "time_s": 27.0,
+          "action": "SLOWER",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              774.5758359106297,
+              0.06509672033846187
+            ],
+            "heading_rad": -0.009359117871766413,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              20.028231395440137,
+              -0.1874520515928736
+            ],
+            "speed_mps": 20.029108594766278,
+            "lane_index": [
+              "0",
+              "1",
+              0
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0000",
+            "position_m": [
+              765.7606944125023,
+              8.000000000000004
+            ],
+            "heading_rad": -4.601193765526172e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.27234438489042,
+              -9.787817836188347e-15
+            ],
+            "speed_mps": 21.27234438489042,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": -8.815141498127446,
+          "relative_y_m": 7.934903279661541
+        },
+        {
+          "time_s": 28.0,
+          "action": "LANE_RIGHT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              794.278473150013,
+              3.3886050284894873
+            ],
+            "heading_rad": 0.08276298757630696,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              19.936499258521817,
+              1.6537819425985312
+            ],
+            "speed_mps": 20.004974316372063,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0000",
+            "position_m": [
+              787.0335174253734,
+              8.000000000000004
+            ],
+            "heading_rad": -4.601193765526172e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.273385774768492,
+              -9.788296999849794e-15
+            ],
+            "speed_mps": 21.273385774768492,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": -7.244955724639681,
+          "relative_y_m": 4.611394971510516
+        },
+        {
+          "time_s": 29.0,
+          "action": "IDLE",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              814.270626347462,
+              3.93631310714573
+            ],
+            "heading_rad": 0.009183550008117512,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              20.000006646317694,
+              0.18367622483160065
+            ],
+            "speed_mps": 20.000850052143292,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0000",
+            "position_m": [
+              808.3074218565827,
+              8.000000000000004
+            ],
+            "heading_rad": -4.601193765526172e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.274511361652483,
+              -9.788814904185111e-15
+            ],
+            "speed_mps": 21.274511361652483,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": -5.9632044908793205,
+          "relative_y_m": 4.063686892854274
+        },
+        {
+          "time_s": 30.0,
+          "action": "IDLE",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              834.2709344333081,
+              3.9935791388650697
+            ],
+            "heading_rad": 0.0009317421332852869,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              20.000136582413653,
+              0.01863497531790581
+            ],
+            "speed_mps": 20.00014526391011,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0000",
+            "position_m": [
+              829.5824877742322,
+              8.000000000000004
+            ],
+            "heading_rad": -4.601193765526172e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.275712315478522,
+              -9.789367486310817e-15
+            ],
+            "speed_mps": 21.275712315478522,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": -4.6884466590759075,
+          "relative_y_m": 4.006420861134934
+        },
+        {
+          "time_s": 31.0,
+          "action": "SLOWER",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              854.2710055275393,
+              3.9993548528559777
+            ],
+            "heading_rad": 9.368190686702164e-05,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              20.00002473613005,
+              0.0018736404601494745
+            ],
+            "speed_mps": 20.000024823893156,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0000",
+            "position_m": [
+              850.8587864659888,
+              8.000000000000004
+            ],
+            "heading_rad": -4.601193765526172e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.276979916202578,
+              -9.789950733965687e-15
+            ],
+            "speed_mps": 21.276979916202578,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": -3.412219061550445,
+          "relative_y_m": 4.000645147144025
+        },
+        {
+          "time_s": 32.0,
+          "action": "LANE_RIGHT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              871.8558080369229,
+              6.950348624717744
+            ],
+            "heading_rad": 0.20867563742004774,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              11.26676461945037,
+              2.38583099338804
+            ],
+            "speed_mps": 11.516604296367468,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": true
+          },
+          "target": {
+            "entity_id": "vehicle-0000",
+            "position_m": [
+              869.0320944759715,
+              8.903974515785109
+            ],
+            "heading_rad": -4.601193765526172e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              11.561125860591243,
+              -5.319498023221583e-15
+            ],
+            "speed_mps": 11.561125860591243,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": true
+          },
+          "relative_x_m": -2.8237135609514326,
+          "relative_y_m": 1.9536258910673645
+        }
+      ],
+      "evaluated_predictions": [
+        {
+          "episode_id": "episode-000006",
+          "method": "rules",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              27.0,
+              32.0
+            ]
+          },
+          "error": null,
+          "latency_s": 0.001965290983207524,
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "tool_calls": []
+        },
+        {
+          "episode_id": "episode-000006",
+          "method": "tools",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              31.0,
+              32.0
+            ]
+          },
+          "error": null,
+          "config": {
+            "max_model_calls": 8,
+            "max_tool_calls": 6,
+            "max_output_tokens": 1024,
+            "max_repairs": 1,
+            "max_window_s": 1
+          },
+          "repairs": 0,
+          "input_tokens": 27810,
+          "output_tokens": 87,
+          "cost_usd": 0.0,
+          "latency_s": 117.721451334015,
+          "tool_calls": [
+            {
+              "call": {
+                "id": "local-1",
+                "name": "get_episode_summary",
+                "arguments": {}
+              },
+              "status": "ok"
+            },
+            {
+              "call": {
+                "id": "local-2",
+                "name": "get_states_between",
+                "arguments": {
+                  "t_start": 31.0,
+                  "t_end": 32.0
+                }
+              },
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "episode_id": "episode-000006",
+          "method": "summary_only",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              1.0,
+              32.0
+            ]
+          },
+          "error": null,
+          "config": {
+            "max_model_calls": 8,
+            "max_tool_calls": 6,
+            "max_output_tokens": 1024,
+            "max_repairs": 1,
+            "max_window_s": 1
+          },
+          "repairs": 0,
+          "input_tokens": 1491,
+          "output_tokens": 40,
+          "cost_usd": 0.0,
+          "latency_s": 6.327561375015648,
+          "tool_calls": []
+        }
+      ]
+    },
+    {
+      "episode_id": "episode-000028",
+      "outcome": "prediction_incomplete_reference_rationale_error",
+      "reference_factor": "ego_lane_change_conflict",
+      "recommended_factor": "ego_lane_change_conflict",
+      "reference_changed": false,
+      "inspected_window_s": [
+        1,
+        6
+      ],
+      "observation_sha256": "b5ebd899bacfe81c565cf18b480cfad9fb8e18e5dbee7f4d97948729b48e0cc3",
+      "rationale": "Vehicle-0001 moves from lane 3 toward lane 2 during 3–5 s. Ego remains in lane 1 at 5 s, then moves right into lane 2 during 5–6 s. Target relative x decreases from 15.891 to 5.036 m; both are recorded crashed at 6 s. Closing is supported as an alternative, but the final lateral manoeuvre supports retaining the primary reference factor.",
+      "evidence": [
+        {
+          "time_s": 1.0,
+          "action": "LANE_LEFT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              207.73045642792795,
+              4.591824982754282
+            ],
+            "heading_rad": -0.06681333177282794,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.94422048842726,
+              -1.6690908377693718
+            ],
+            "speed_mps": 25.0,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0001",
+            "position_m": [
+              248.65037445628298,
+              12.0
+            ],
+            "heading_rad": 0.0,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.653119168984844,
+              0.0
+            ],
+            "speed_mps": 21.653119168984844,
+            "lane_index": [
+              "0",
+              "1",
+              3
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 40.91991802835503,
+          "relative_y_m": 7.408175017245718
+        },
+        {
+          "time_s": 2.0,
+          "action": "LANE_RIGHT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              232.55073748750794,
+              7.453788537051275
+            ],
+            "heading_rad": 0.06096416410526714,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.95355652079329,
+              1.5231601897288396
+            ],
+            "speed_mps": 25.0,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0001",
+            "position_m": [
+              269.5213792938495,
+              12.0
+            ],
+            "heading_rad": 0.0,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              20.083166075637692,
+              0.0
+            ],
+            "speed_mps": 20.083166075637692,
+            "lane_index": [
+              "0",
+              "1",
+              3
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 36.970641806341575,
+          "relative_y_m": 4.546211462948725
+        },
+        {
+          "time_s": 3.0,
+          "action": "LANE_LEFT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              257.36558507161914,
+              4.549292386961175
+            ],
+            "heading_rad": -0.0613725875160571,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.952932345283322,
+              -1.5333516790721264
+            ],
+            "speed_mps": 25.0,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0001",
+            "position_m": [
+              289.0832359677872,
+              12.0
+            ],
+            "heading_rad": 0.0,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              19.047420590036012,
+              0.0
+            ],
+            "speed_mps": 19.047420590036012,
+            "lane_index": [
+              "0",
+              "1",
+              3
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 31.71765089616804,
+          "relative_y_m": 7.450707613038825
+        },
+        {
+          "time_s": 4.0,
+          "action": "IDLE",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              282.35819530375517,
+              4.043111386652935
+            ],
+            "heading_rad": -0.005474406497136352,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.999625386854373,
+              -0.13685947883284647
+            ],
+            "speed_mps": 25.0,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0001",
+            "position_m": [
+              307.5913330782301,
+              10.414267217929805
+            ],
+            "heading_rad": -0.24770819788481105,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              17.815279660633323,
+              -4.505521963314652
+            ],
+            "speed_mps": 18.376177990770717,
+            "lane_index": [
+              "0",
+              "1",
+              3
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 25.233137774474926,
+          "relative_y_m": 6.3711558312768695
+        },
+        {
+          "time_s": 5.0,
+          "action": "FASTER",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              309.87081076716976,
+              4.002157150640144
+            ],
+            "heading_rad": -0.0002910811831518485,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              29.145557592143135,
+              -0.008483723627145065
+            ],
+            "speed_mps": 29.1455588268693,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0001",
+            "position_m": [
+              325.7614502657169,
+              8.309242489113998
+            ],
+            "heading_rad": -0.04634084510886916,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              18.354586321268492,
+              -0.8511764220559409
+            ],
+            "speed_mps": 18.374311968788394,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 15.89063949854716,
+          "relative_y_m": 4.307085338473854
+        },
+        {
+          "time_s": 6.0,
+          "action": "LANE_RIGHT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              339.1998895433508,
+              7.43122714991417
+            ],
+            "heading_rad": 0.05561709408582384,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              29.80782486953459,
+              1.6595360793936438
+            ],
+            "speed_mps": 29.853986056331806,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": true
+          },
+          "target": {
+            "entity_id": "vehicle-0001",
+            "position_m": [
+              344.2360306211718,
+              8.036579919614141
+            ],
+            "heading_rad": -0.005305289160227739,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              18.541912376352954,
+              -0.0983711296628801
+            ],
+            "speed_mps": 18.542173320608942,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": true
+          },
+          "relative_x_m": 5.036141077820957,
+          "relative_y_m": 0.6053527696999712
+        }
+      ],
+      "evaluated_predictions": [
+        {
+          "episode_id": "episode-000028",
+          "method": "rules",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              1.0,
+              6.0
+            ]
+          },
+          "error": null,
+          "latency_s": 0.0008953750075306743,
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "tool_calls": []
+        },
+        {
+          "episode_id": "episode-000028",
+          "method": "tools",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              0.0,
+              1.0
+            ]
+          },
+          "error": null,
+          "config": {
+            "max_model_calls": 8,
+            "max_tool_calls": 6,
+            "max_output_tokens": 1024,
+            "max_repairs": 1,
+            "max_window_s": 1
+          },
+          "repairs": 0,
+          "input_tokens": 21690,
+          "output_tokens": 84,
+          "cost_usd": 0.0,
+          "latency_s": 83.31425875000423,
+          "tool_calls": [
+            {
+              "call": {
+                "id": "local-1",
+                "name": "get_episode_summary",
+                "arguments": {}
+              },
+              "status": "ok"
+            },
+            {
+              "call": {
+                "id": "local-2",
+                "name": "get_states_between",
+                "arguments": {
+                  "t_start": 0.0,
+                  "t_end": 1.0
+                }
+              },
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "episode_id": "episode-000028",
+          "method": "summary_only",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              0.0,
+              6.0
+            ]
+          },
+          "error": null,
+          "config": {
+            "max_model_calls": 8,
+            "max_tool_calls": 6,
+            "max_output_tokens": 1024,
+            "max_repairs": 1,
+            "max_window_s": 1
+          },
+          "repairs": 0,
+          "input_tokens": 1070,
+          "output_tokens": 39,
+          "cost_usd": 0.0,
+          "latency_s": 12.319085208000615,
+          "tool_calls": []
+        }
+      ],
+      "rationale_correction": {
+        "original": "상대가 먼저 차로 2로 이동했고 이어 자차가 차로 3→2로 이동한 구간에 충돌했다.",
+        "proposed": "상대 차량 vehicle-0001이 먼저 차로 3→2로 이동했고, 이어 자차가 차로 1→2로 오른쪽 이동한 5–6초 구간에 충돌이 기록됐다. 상대 차량과의 종방향 중심 간격은 15.89→5.04m로 감소했다."
+      }
+    },
+    {
+      "episode_id": "episode-000174",
+      "outcome": "unresolved",
+      "reference_factor": "uncertain",
+      "recommended_factor": "uncertain",
+      "reference_changed": false,
+      "inspected_window_s": [
+        30,
+        35
+      ],
+      "observation_sha256": "8a839f8edd2dd204ee2ae2be6226007b85a153256d474d7bbbb0b2efa8d4fb56",
+      "rationale": "During 33–34 s ego moves from lane 2 into lane 1, where vehicle-0002 is slower. Relative x decreases from 9.654 to 6.251 m. At 34 s ego speed is 24.999 m/s versus 21.402 m/s; the following FASTER transition ends with both crashed at 35 s. Lateral entry and longitudinal closing are both supported; the guide gives no priority that resolves this combination.",
+      "evidence": [
+        {
+          "time_s": 30.0,
+          "action": "FASTER",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              820.549976363471,
+              3.431683750998541e-05
+            ],
+            "heading_rad": -4.733471465263482e-06,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.166371380276953,
+              -0.00011439082934835538
+            ],
+            "speed_mps": 24.166371380547687,
+            "lane_index": [
+              "0",
+              "1",
+              0
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0002",
+            "position_m": [
+              839.6158032995786,
+              4.000000000000515
+            ],
+            "heading_rad": -7.177518679800389e-14,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.545091150003074,
+              -1.546402941871491e-12
+            ],
+            "speed_mps": 21.545091150003074,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 19.065826936107555,
+          "relative_y_m": 3.9999656831630053
+        },
+        {
+          "time_s": 31.0,
+          "action": "LANE_LEFT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              845.1352735856344,
+              2.2431260243071237e-06
+            ],
+            "heading_rad": -3.0267249383771414e-07,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.85754267688683,
+              -7.523694432690976e-06
+            ],
+            "speed_mps": 24.85754267688797,
+            "lane_index": [
+              "0",
+              "1",
+              0
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0002",
+            "position_m": [
+              861.1442723320029,
+              4.000000000000046
+            ],
+            "heading_rad": -6.346043213427998e-15,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.509401427319514,
+              -1.3649959095273949e-13
+            ],
+            "speed_mps": 21.509401427319514,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 16.008998746368434,
+          "relative_y_m": 3.9999977568740217
+        },
+        {
+          "time_s": 32.0,
+          "action": "LANE_RIGHT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              869.8056374962717,
+              3.4091242879163577
+            ],
+            "heading_rad": 0.06683735260456787,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.919890463355806,
+              1.6680641221278887
+            ],
+            "speed_mps": 24.97565571954382,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0002",
+            "position_m": [
+              882.6369114749494,
+              4.0000000000000036
+            ],
+            "heading_rad": -5.728834853771836e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.473461295363677,
+              -1.2301791349999995e-14
+            ],
+            "speed_mps": 21.473461295363677,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 12.8312739786777,
+          "relative_y_m": 0.5908757120836459
+        },
+        {
+          "time_s": 33.0,
+          "action": "LANE_RIGHT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              894.4398037518946,
+              7.362727130168121
+            ],
+            "heading_rad": 0.07267591149531388,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.92985753373396,
+              1.8149967215026757
+            ],
+            "speed_mps": 24.9958398488896,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0002",
+            "position_m": [
+              904.0935862008042,
+              4.000000000000002
+            ],
+            "heading_rad": -2.768240121438086e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.43750301612044,
+              -5.9344155952674585e-15
+            ],
+            "speed_mps": 21.43750301612044,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 9.653782448909624,
+          "relative_y_m": -3.3627271301681194
+        },
+        {
+          "time_s": 34.0,
+          "action": "LANE_LEFT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              919.2632990276062,
+              4.543127975599456
+            ],
+            "heading_rad": -0.060558911694309096,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.95346211839207,
+              -1.513004549705166
+            ],
+            "speed_mps": 24.999289079120963,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0002",
+            "position_m": [
+              925.5143588846295,
+              4.000000000000002
+            ],
+            "heading_rad": -2.768240121438086e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              21.401690217506943,
+              -5.924501752669171e-15
+            ],
+            "speed_mps": 21.401690217506943,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 6.251059857023279,
+          "relative_y_m": -0.5431279755994538
+        },
+        {
+          "time_s": 35.0,
+          "action": "FASTER",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              939.8830776195698,
+              3.8840755055589953
+            ],
+            "heading_rad": -0.02739875788318059,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              13.651236690867007,
+              -0.37412055001088634
+            ],
+            "speed_mps": 13.656362230697239,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": true
+          },
+          "target": {
+            "entity_id": "vehicle-0002",
+            "position_m": [
+              944.9095346433608,
+              3.9758566890186358
+            ],
+            "heading_rad": -2.768240121438086e-16,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              10.729380299215386,
+              -2.9701501022455406e-15
+            ],
+            "speed_mps": 10.729380299215386,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": true
+          },
+          "relative_x_m": 5.026457023790954,
+          "relative_y_m": 0.09178118345964048
+        }
+      ],
+      "evaluated_predictions": [
+        {
+          "episode_id": "episode-000174",
+          "method": "rules",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              30.0,
+              35.0
+            ]
+          },
+          "error": null,
+          "latency_s": 0.006955499993637204,
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "tool_calls": []
+        },
+        {
+          "episode_id": "episode-000174",
+          "method": "summary_only",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              32.0,
+              33.0
+            ]
+          },
+          "error": null,
+          "config": {
+            "max_model_calls": 8,
+            "max_tool_calls": 6,
+            "max_output_tokens": 1024,
+            "max_repairs": 1,
+            "max_window_s": 1
+          },
+          "repairs": 0,
+          "input_tokens": 2158,
+          "output_tokens": 41,
+          "cost_usd": 0.0,
+          "latency_s": 5.545242459018482,
+          "tool_calls": []
+        },
+        {
+          "episode_id": "episode-000174",
+          "method": "tools",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              35.0,
+              35.0
+            ]
+          },
+          "error": null,
+          "config": {
+            "max_model_calls": 8,
+            "max_tool_calls": 6,
+            "max_output_tokens": 1024,
+            "max_repairs": 1,
+            "max_window_s": 1
+          },
+          "repairs": 0,
+          "input_tokens": 23142,
+          "output_tokens": 87,
+          "cost_usd": 0.0,
+          "latency_s": 74.88923129200703,
+          "tool_calls": [
+            {
+              "call": {
+                "id": "local-1",
+                "name": "get_episode_summary",
+                "arguments": {}
+              },
+              "status": "ok"
+            },
+            {
+              "call": {
+                "id": "local-2",
+                "name": "get_states_between",
+                "arguments": {
+                  "t_start": 35.0,
+                  "t_end": 35.0
+                }
+              },
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "episode_id": "episode-000162",
+      "outcome": "unresolved",
+      "reference_factor": "uncertain",
+      "recommended_factor": "uncertain",
+      "reference_changed": false,
+      "inspected_window_s": [
+        28,
+        33
+      ],
+      "observation_sha256": "142ad43c0f0850488c67c852467faecc1a46b447f4bd56a54735504a84cfbd35",
+      "rationale": "During 31–32 s ego moves from lane 2 into lane 1, where vehicle-0005 is slower. Relative x decreases from 10.954 to 6.013 m. At 32 s ego speed is 24.996 m/s versus 19.810 m/s; the following FASTER transition ends with both crashed at 33 s. Lateral entry and longitudinal closing are both supported; retain uncertainty about the primary factor.",
+      "evidence": [
+        {
+          "time_s": 28.0,
+          "action": "SLOWER",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              786.4897464202692,
+              4.007066293836824
+            ],
+            "heading_rad": -0.001025477900889046,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              20.000113986849442,
+              -0.02050968209813742
+            ],
+            "speed_mps": 20.000124502963235,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0005",
+            "position_m": [
+              809.9781479892475,
+              4.0
+            ],
+            "heading_rad": 0.0,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              19.68966657929076,
+              0.0
+            ],
+            "speed_mps": 19.68966657929076,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 23.48840156897836,
+          "relative_y_m": -0.007066293836824222
+        },
+        {
+          "time_s": 29.0,
+          "action": "FASTER",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              809.0024716434184,
+              4.000549007364856
+            ],
+            "heading_rad": -7.594855360376709e-05,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.145580033322833,
+              -0.0018338218829808074
+            ],
+            "speed_mps": 24.145580102960892,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0005",
+            "position_m": [
+              829.6831123874047,
+              4.0
+            ],
+            "heading_rad": 0.0,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              19.72212987926973,
+              0.0
+            ],
+            "speed_mps": 19.72212987926973,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 20.68064074398626,
+          "relative_y_m": -0.000549007364855747
+        },
+        {
+          "time_s": 30.0,
+          "action": "LANE_RIGHT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              833.3130507523252,
+              7.413980117448202
+            ],
+            "heading_rad": 0.06694736666932129,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.798313323360897,
+              1.6626665133730658
+            ],
+            "speed_mps": 24.853989692165538,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0005",
+            "position_m": [
+              849.4197300436958,
+              4.0
+            ],
+            "heading_rad": 0.0,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              19.752885022813903,
+              0.0
+            ],
+            "speed_mps": 19.752885022813903,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 16.106679291370597,
+          "relative_y_m": -3.413980117448202
+        },
+        {
+          "time_s": 31.0,
+          "action": "IDLE",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              858.231899476601,
+              7.9546638205787294
+            ],
+            "heading_rad": 0.005789934825703395,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.974629933838276,
+              0.14460309547642902
+            ],
+            "speed_mps": 24.975048556256947,
+            "lane_index": [
+              "0",
+              "1",
+              2
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0005",
+            "position_m": [
+              869.1863624227692,
+              4.0
+            ],
+            "heading_rad": 0.0,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              19.78207782604106,
+              0.0
+            ],
+            "speed_mps": 19.78207782604106,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 10.954462946168178,
+          "relative_y_m": -3.9546638205787294
+        },
+        {
+          "time_s": 32.0,
+          "action": "LANE_LEFT",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              882.9683315614242,
+              4.588571776739979
+            ],
+            "heading_rad": -0.06640842063095113,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              24.94063976750261,
+              -1.658707557090432
+            ],
+            "speed_mps": 24.995736091827375,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "target": {
+            "entity_id": "vehicle-0005",
+            "position_m": [
+              888.9815084163108,
+              4.0
+            ],
+            "heading_rad": 0.0,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              19.809836651846684,
+              0.0
+            ],
+            "speed_mps": 19.809836651846684,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": false
+          },
+          "relative_x_m": 6.013176854886638,
+          "relative_y_m": -0.588571776739979
+        },
+        {
+          "time_s": 33.0,
+          "action": "FASTER",
+          "ego": {
+            "entity_id": "ego",
+            "position_m": [
+              901.0147638595075,
+              3.7782104243823533
+            ],
+            "heading_rad": -0.04178318545909725,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              11.562926067884527,
+              -0.48341723927126856
+            ],
+            "speed_mps": 11.573026893539485,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": true
+          },
+          "target": {
+            "entity_id": "vehicle-0005",
+            "position_m": [
+              906.054352912514,
+              3.9554411349455307
+            ],
+            "heading_rad": 0.0,
+            "length_m": 5.0,
+            "width_m": 2.0,
+            "velocity_mps": [
+              8.658454157690842,
+              0.0
+            ],
+            "speed_mps": 8.658454157690842,
+            "lane_index": [
+              "0",
+              "1",
+              1
+            ],
+            "on_road": true,
+            "crashed": true
+          },
+          "relative_x_m": 5.039589053006466,
+          "relative_y_m": 0.1772307105631774
+        }
+      ],
+      "evaluated_predictions": [
+        {
+          "episode_id": "episode-000162",
+          "method": "rules",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              28.0,
+              33.0
+            ]
+          },
+          "error": null,
+          "latency_s": 0.0021389589819591492,
+          "cost_usd": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "tool_calls": []
+        },
+        {
+          "episode_id": "episode-000162",
+          "method": "tools",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              32.0,
+              33.0
+            ]
+          },
+          "error": null,
+          "config": {
+            "max_model_calls": 8,
+            "max_tool_calls": 6,
+            "max_output_tokens": 1024,
+            "max_repairs": 1,
+            "max_window_s": 1
+          },
+          "repairs": 0,
+          "input_tokens": 32210,
+          "output_tokens": 87,
+          "cost_usd": 0.0,
+          "latency_s": 132.54990941699361,
+          "tool_calls": [
+            {
+              "call": {
+                "id": "local-1",
+                "name": "get_episode_summary",
+                "arguments": {}
+              },
+              "status": "ok"
+            },
+            {
+              "call": {
+                "id": "local-2",
+                "name": "get_states_between",
+                "arguments": {
+                  "t_start": 32.0,
+                  "t_end": 33.0
+                }
+              },
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "episode_id": "episode-000162",
+          "method": "summary_only",
+          "status": "ok",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              0.0,
+              33.0
+            ]
+          },
+          "error": null,
+          "config": {
+            "max_model_calls": 8,
+            "max_tool_calls": 6,
+            "max_output_tokens": 1024,
+            "max_repairs": 1,
+            "max_window_s": 1
+          },
+          "repairs": 0,
+          "input_tokens": 2290,
+          "output_tokens": 40,
+          "cost_usd": 0.0,
+          "latency_s": 6.614859624998644,
+          "tool_calls": []
+        }
+      ]
+    }
+  ]
+}
