@@ -141,6 +141,23 @@ remains a separate simulator signal.
   report it separately and exclude it from acceptance counts.
 - Runtime errors are collection errors, not driving-failure labels.
 
+#### Human annotation for A2
+
+Human annotations shall use the same four failure-type definitions as DAT-002.
+Follow docs/triage-labelling-guide.md to choose a focal event, an evidence
+window, and an observational primary contributing factor.
+
+Human annotations describe the inspected evidence window; the collector's
+episode labels describe the union of events across the entire episode.
+These scopes shall not be treated as interchangeable.
+
+Keep contributing factors separate from failure types.
+Allow uncertain as a primary factor when evidence does not distinguish
+between plausible explanations. Record alternatives and a rationale.
+
+Do not show automatic failure labels or previous human answers during
+annotation. Preserve human annotations separately using DAT-003.
+
 #### Planned verification
 
 - Test each label using controlled states and threshold-boundary cases.
@@ -199,3 +216,120 @@ and at most once per label.
   performance or real-world failure rates.
 - Highway uses even episode seeds and merge uses odd episode seeds
   in this collection; this is not a paired comparison between environments.
+
+### DAT-003 — Human reference labels and blind repeat format
+
+Derived from: SYS-001
+
+The lab shall store human annotations as UTF-8 JSON Lines, with one JSON
+object per episode per annotation pass. Use label_schema_version "0.1".
+Small human-label files may be committed; raw simulator logs remain
+under git-ignored outputs/.
+
+#### Annotation fields
+
+| Field                   | Meaning                                                                  |
+| ----------------------- | ------------------------------------------------------------------------ |
+| label_schema_version    | Label schema version.                                                    |
+| guide_version           | Version of the guide used for this annotation.                           |
+| collection_id           | Identifier of the source collection.                                     |
+| episode_id              | Episode identifier within the collection.                                |
+| source_log_sha256       | SHA-256 of the original episode log bytes.                               |
+| env_id                  | Environment identifier from the source log.                              |
+| rater_id                | Stable identifier for the human rater.                                   |
+| pass_id                 | first or repeat.                                                         |
+| labelled_at             | Actual annotation completion time in ISO 8601 with timezone.             |
+| status                  | assessable or unassessable.                                              |
+| focal_failure_type      | One DAT-002 failure type; null when unassessable.                        |
+| focal_step              | Recorded focal step index; initial state is step 0.                      |
+| focal_time_s            | Recorded simulation time of the focal event, in seconds.                 |
+| observed_failure_types  | Unique DAT-002 labels supported within the evidence window.              |
+| primary_factor          | One contributing-factor category from the guide.                         |
+| alternative_factors     | Other plausible contributing factors; an empty list is allowed.          |
+| confidence              | high, medium, or low.                                                    |
+| evidence_start_s        | Start of the inspected evidence window.                                  |
+| evidence_end_s          | End of the inspected evidence window.                                    |
+| evidence_steps          | Recorded step indices supporting the annotation.                         |
+| entity_ids              | IDs of relevant vehicles or road objects.                                |
+| observed_facts          | Short factual description of the recorded evidence.                      |
+| interpretation          | Explanation linking the facts to the selected factor.                    |
+| window_expansion_reason | Reason for expanding the default window; null if unchanged.              |
+| unassessable_reason     | Required explanation when status is unassessable; otherwise null.        |
+| triggering_conditions   | Observable conditions supported by the logs; an empty list is allowed.   |
+| not_assessed            | Unsupported conditions, such as sensor occlusion without a sensor model. |
+
+For assessable annotations, focal-event fields, primary_factor, confidence,
+evidence-window fields, and supporting evidence shall be populated.
+The focal failure type shall be included in observed_failure_types.
+Evidence times, steps, and entity IDs shall refer to the source episode.
+
+For unassessable annotations, retain source and rater metadata and explain
+the limitation. Use null for undecidable scalar fields and empty lists
+for unsupported lists. Uncertain is a valid factor for an assessable event;
+it is not equivalent to an unassessable episode.
+
+The combination of collection_id, episode_id, rater_id, and pass_id
+shall be unique. First and repeat annotations shall be stored separately.
+
+#### Selection and blind-repeat protocol
+
+Record the source collection, eligibility rules, selection method,
+sampling seed, and selected episode IDs in a selection manifest.
+Record any exclusions or replacements with reasons.
+
+Obtain first-pass human annotations for at least 20 distinct, assessable,
+complete failed episodes. Do not substitute automatic labels or
+AI-generated answers for the rater's judgments.
+
+Before the repeat, freeze the first-pass file and guide and record their
+SHA-256 hashes. Select 10 assessable first-pass episodes using a recorded
+sampling seed and save the selected IDs before repeat annotation starts.
+
+The same rater shall repeat these 10 episodes at least 24 hours after
+first-pass completion. Present them in a shuffled order without earlier
+answers or automatic failure labels. Preserve both passes unchanged.
+Record actual session start and completion times with timezone.
+
+#### Agreement report
+
+Compute unweighted Cohen's kappa separately for focal_failure_type and
+primary_factor using paired episode IDs:
+
+kappa = (p_o - p_e) / (1 - p_e)
+
+Here p_o is the observed agreement proportion and p_e is the sum, over
+categories, of the first-pass category proportion multiplied by the
+repeat-pass category proportion.
+
+Report the formula or library used, paired sample size, raw agreement,
+category counts, and disagreements. Include uncertain as a factor category.
+If p_e equals 1, report kappa as undefined rather than assigning a number.
+
+Do not silently discard missing or unassessable repeat annotations.
+Report them and the number of valid pairs used for each metric.
+Do not replace episodes after seeing disagreement to improve the score.
+
+State explicitly that the result measures repeat agreement of one rater
+on a small sample, not agreement between independent raters or correctness.
+
+#### Separation from agent inputs
+
+Store gold labels separately from agent inputs.
+Agent inputs shall be built from an explicit allow-list of observable
+fields, excluding automatic failure labels, failure summaries, human
+annotations, and human-selected evidence windows.
+
+Gold-label files shall not be available through the evaluated agent's
+prompts, retrieval sources, or tools. Record the evaluated episode IDs
+so that input records and reference labels can be matched after inference.
+
+#### Planned verification
+
+- Validate required fields, allowed categories, and unique annotation keys.
+- Verify source-log hashes and referenced times, steps, and entity IDs.
+- Verify at least 20 distinct eligible first-pass annotations.
+- Verify repeat selection, the same rater, frozen-file hashes, and timing.
+- Test agreement calculations on known agreement and disagreement cases,
+  including the undefined-kappa case.
+- Check agent-input exports against the allow-list and excluded fields.
+- Report annotation counts, exclusions, repeat agreement, and limitations.

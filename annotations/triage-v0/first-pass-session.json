@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-09T14:07:58.994767+09:00",
+  "user_instruction": "그럼 이걸 일단 1차 라벨링하자",
+  "count": 20,
+  "rater_id": "hyemin",
+  "method": "AI-proposed labels and confidence ratings adopted by the user.",
+  "source_hashes_verified": true,
+  "first_pass_completed_at": null,
+  "freeze_status": "not_frozen",
+  "pending": [
+    "Verify full default evidence windows",
+    "Assess additional supported failure types",
+    "Document AI assistance and protocol deviation before claiming DAT-003 completion"
+  ],
+  "first_pass_sha256": "d265fbe23725bbaa4f7374875da5828bd0c47f4cc0970bfa3926ae4af7323b4f",
+  "guide_sha256": "36c93ee08bf7943874616bfba1a225472e36c32baa1d6d2883594d3c3be99c32",
+  "repeat_selection": null
+}

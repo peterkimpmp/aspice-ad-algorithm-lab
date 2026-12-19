@@ -1,0 +1,137 @@
+{
+  "manifest_version": "0.1",
+  "collection_id": "triage-acceptance-01",
+  "source_directory": "outputs/triage-acceptance-01",
+  "created_at": "2026-12-08T06:44:57.771030+00:00",
+  "selection_seed": 42,
+  "selection_method": "Python random.Random; sample without replacement, 10 per environment in highway-v0 then merge-v1 order, then shuffle the combined selection.",
+  "eligibility": "Exactly one start and summary; matching episode metadata; summary.complete is true and summary.failed is true.",
+  "eligible_counts": {
+    "highway-v0": 99,
+    "merge-v1": 88
+  },
+  "selected_per_environment": 10,
+  "episodes": [
+    {
+      "episode_id": "episode-000011",
+      "env_id": "merge-v1",
+      "source_file": "episode-000011.jsonl",
+      "source_log_sha256": "a13658e8419ee0d8feb167775a7a1b19dd0397a7aa88b470391ffa1cf3eae66f"
+    },
+    {
+      "episode_id": "episode-000026",
+      "env_id": "highway-v0",
+      "source_file": "episode-000026.jsonl",
+      "source_log_sha256": "a2c754d110923c5eef2cef8f3ab2950c467f65ace3c915d9a9a102e7137cf11e"
+    },
+    {
+      "episode_id": "episode-000190",
+      "env_id": "highway-v0",
+      "source_file": "episode-000190.jsonl",
+      "source_log_sha256": "a05c3a5723f4fa9ccbd42d7bfd44ea57b6d2ad972ef5ff57f96ada8fb36dff78"
+    },
+    {
+      "episode_id": "episode-000027",
+      "env_id": "merge-v1",
+      "source_file": "episode-000027.jsonl",
+      "source_log_sha256": "2c9392318be9a2d2e99dff95f8dabcd9ccf0014f95a360179264ea86480de40f"
+    },
+    {
+      "episode_id": "episode-000159",
+      "env_id": "merge-v1",
+      "source_file": "episode-000159.jsonl",
+      "source_log_sha256": "b5128f2c11722d2507b299c99266e7276f05b71ce9cb43f42417227d0f8388fc"
+    },
+    {
+      "episode_id": "episode-000065",
+      "env_id": "merge-v1",
+      "source_file": "episode-000065.jsonl",
+      "source_log_sha256": "10a32ce29171ceae55d6f031335e59806d5a4ca14aedc24538546993781710c0"
+    },
+    {
+      "episode_id": "episode-000028",
+      "env_id": "highway-v0",
+      "source_file": "episode-000028.jsonl",
+      "source_log_sha256": "359f9b94f578373c7ed120cf603f4296b4474ef8604d4f42a69468ced7f8772a"
+    },
+    {
+      "episode_id": "episode-000171",
+      "env_id": "merge-v1",
+      "source_file": "episode-000171.jsonl",
+      "source_log_sha256": "99dfbb0cc8a9e55493c1828b53cad424687e26421c05ae3e1421aef6fecc2389"
+    },
+    {
+      "episode_id": "episode-000062",
+      "env_id": "highway-v0",
+      "source_file": "episode-000062.jsonl",
+      "source_log_sha256": "1b90cf33023809445f209ee2d5bdb460a6d5d65d3e78653ea321b4c545880646"
+    },
+    {
+      "episode_id": "episode-000147",
+      "env_id": "merge-v1",
+      "source_file": "episode-000147.jsonl",
+      "source_log_sha256": "236e2d6d64ea3cb68bca0bb4af2b548e406cb23145c10748904837eae9770271"
+    },
+    {
+      "episode_id": "episode-000006",
+      "env_id": "highway-v0",
+      "source_file": "episode-000006.jsonl",
+      "source_log_sha256": "a49501656643ec2d611b1cc0a3fcc635c24ed658d8432c8c86894c6238e8a229"
+    },
+    {
+      "episode_id": "episode-000177",
+      "env_id": "merge-v1",
+      "source_file": "episode-000177.jsonl",
+      "source_log_sha256": "2f4feb95e34ecd0b650f1e4b7a428aa3a2af0b54f3ea9211234854f44c305144"
+    },
+    {
+      "episode_id": "episode-000070",
+      "env_id": "highway-v0",
+      "source_file": "episode-000070.jsonl",
+      "source_log_sha256": "5b62431ecaa7a02762d8546df00d6704a0bf2e58b695f415030c2dbf00d09a57"
+    },
+    {
+      "episode_id": "episode-000174",
+      "env_id": "highway-v0",
+      "source_file": "episode-000174.jsonl",
+      "source_log_sha256": "9da98489421684f066cdf1ab8d65eb74a829e2ea64bc05848b08198a1d68dc04"
+    },
+    {
+      "episode_id": "episode-000009",
+      "env_id": "merge-v1",
+      "source_file": "episode-000009.jsonl",
+      "source_log_sha256": "754a6211f4d20fad48964fde4f4194842f2e5510f70e85080f7f85bc9cf8f7a4"
+    },
+    {
+      "episode_id": "episode-000034",
+      "env_id": "highway-v0",
+      "source_file": "episode-000034.jsonl",
+      "source_log_sha256": "5c46b03763ca2b211407c1302db2209fb56084924c3d8fa9e2d1f053f24d55be"
+    },
+    {
+      "episode_id": "episode-000127",
+      "env_id": "merge-v1",
+      "source_file": "episode-000127.jsonl",
+      "source_log_sha256": "ff96506be90ff95105d932075a03ea63eca51c15ccc75093873dba6569d52431"
+    },
+    {
+      "episode_id": "episode-000056",
+      "env_id": "highway-v0",
+      "source_file": "episode-000056.jsonl",
+      "source_log_sha256": "2fba347b57151c2e6f797a216e58a34a8cd497760ec9596f09afd95198334fed"
+    },
+    {
+      "episode_id": "episode-000069",
+      "env_id": "merge-v1",
+      "source_file": "episode-000069.jsonl",
+      "source_log_sha256": "b7451aa400e5db57b89c08af046a0ac6ff4a0979c7054831c6a3951a4010c115"
+    },
+    {
+      "episode_id": "episode-000162",
+      "env_id": "highway-v0",
+      "source_file": "episode-000162.jsonl",
+      "source_log_sha256": "6ce64905602c63d77a0ed4ac1674a6e9560d684e44c816b700698bd08314c0ec"
+    }
+  ],
+  "exclusions_or_replacements": []
+}
