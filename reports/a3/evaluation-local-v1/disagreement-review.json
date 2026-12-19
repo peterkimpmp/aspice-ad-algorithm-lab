@@ -1,0 +1,661 @@
+{
+  "review_date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "review_method": "AI-assisted post-evaluation observation review; not independent human adjudication",
+  "reference_sha256": "d265fbe23725bbaa4f7374875da5828bd0c47f4cc0970bfa3926ae4af7323b4f",
+  "results_sha256": "edbd0bd0b190d19cc40a1ba734184b7ccb7c2811d38c87a98a435b2587a8b856",
+  "runs_sha256": "3e263941833fa1b92fc4694bcec637df1145540a6639cb4538054ed32715273b",
+  "labels_or_predictions_changed": false,
+  "cases": [
+    {
+      "episode_id": "episode-000026",
+      "observation_sha256": "d5370a6732d913855cc0cd94c478743d7c40421df04c79496e29129dc331a428",
+      "inspected_window_s": [
+        4.0,
+        9.0
+      ],
+      "review_outcome": "reference_supported",
+      "finding": "Ego enters lane 2 from lane 3 during 8–9 s; vehicle-0002 remains near y=8 m. Its relative x falls from 14.199 to 5.028 m and both are crashed at 9 s. Lane-change conflict is supported; closing also contributes. Tools match the reference, but a single queried final state does not independently establish the transition.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "ego_lane_change_conflict",
+        "evidence": [
+          7.0,
+          9.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000026",
+          "reference_failure": "collision",
+          "reference_cause": "ego_lane_change_conflict",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              4.0,
+              9.0
+            ]
+          },
+          "evidence_iou": 0.4,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000026",
+          "reference_failure": "collision",
+          "reference_cause": "ego_lane_change_conflict",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "ego_lane_change_conflict",
+            "evidence": [
+              8.0,
+              9.0
+            ]
+          },
+          "evidence_iou": 0.5,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000026",
+          "reference_failure": "collision",
+          "reference_cause": "ego_lane_change_conflict",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              0.0,
+              9.0
+            ]
+          },
+          "evidence_iou": 0.2222222222222222,
+          "run_status": "ok"
+        }
+      }
+    },
+    {
+      "episode_id": "episode-000190",
+      "observation_sha256": "beb3b5cab8d99a00e3492462ffc653dc44a91a3ba57584e700140f2fec13372d",
+      "inspected_window_s": [
+        0,
+        3.0
+      ],
+      "review_outcome": "primary_factor_unresolved",
+      "finding": "During 2–3 s ego y changes 0.567→2.992 m and vehicle-0000 y changes 8.000→5.144 m; both are crashed at 3 s. Sampled motion cannot resolve pre-contact versus collision-response motion or primary responsibility. Retain uncertainty; the tool model’s lane-change interpretation is plausible but not a confirmed correction.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "uncertain",
+        "evidence": [
+          2.0,
+          3.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000190",
+          "reference_failure": "collision",
+          "reference_cause": "uncertain",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              0,
+              3.0
+            ]
+          },
+          "evidence_iou": 0.3333333333333333,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000190",
+          "reference_failure": "collision",
+          "reference_cause": "uncertain",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "ego_lane_change_conflict",
+            "evidence": [
+              1.0,
+              2.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000190",
+          "reference_failure": "collision",
+          "reference_cause": "uncertain",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              1.0,
+              3.0
+            ]
+          },
+          "evidence_iou": 0.5,
+          "run_status": "ok"
+        }
+      }
+    },
+    {
+      "episode_id": "episode-000062",
+      "observation_sha256": "30c5f9821b9650c59d3274629274343915c59bee37d32b077d72ee3b282a42ee",
+      "inspected_window_s": [
+        20.0,
+        25.0
+      ],
+      "review_outcome": "reference_supported_with_alternative",
+      "finding": "Ego enters lane 3 during 22–23 s, then remains in lane 3 through 25 s. Relative x to vehicle-0002 falls 12.910→7.742→5.001 m over 23–25 s. Repeated RIGHT actions do not indicate new lane entries. Closing supports the reference, while the earlier entry is a plausible contributor; primary-cause priority remains a guide limitation.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "longitudinal_closing",
+        "evidence": [
+          23.0,
+          25.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000062",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              20.0,
+              25.0
+            ]
+          },
+          "evidence_iou": 0.4,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000062",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "ego_lane_change_conflict",
+            "evidence": [
+              22.0,
+              23.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000062",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              1.0,
+              2.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        }
+      }
+    },
+    {
+      "episode_id": "episode-000056",
+      "observation_sha256": "bd19bc091609666f22b62583661571a043daae3d5c22e361049f4bae4c5c1777",
+      "inspected_window_s": [
+        22.0,
+        27.0
+      ],
+      "review_outcome": "primary_factor_unresolved",
+      "finding": "Ego returns from lane 0 to lane 1 during 25–26 s. Vehicle-0001 is slower (20.814 versus ego 25.000 m/s at 26 s); relative x falls 13.998→9.986→5.007 m during 25–27 s. Both lateral entry and closing are supported. Do not replace uncertain with the model’s closing label solely to improve agreement.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "uncertain",
+        "evidence": [
+          25.0,
+          27.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000056",
+          "reference_failure": "collision",
+          "reference_cause": "uncertain",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              22.0,
+              27.0
+            ]
+          },
+          "evidence_iou": 0.4,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000056",
+          "reference_failure": "collision",
+          "reference_cause": "uncertain",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              26.0,
+              27.0
+            ]
+          },
+          "evidence_iou": 0.5,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000056",
+          "reference_failure": "collision",
+          "reference_cause": "uncertain",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              0.0,
+              27.0
+            ]
+          },
+          "evidence_iou": 0.07407407407407407,
+          "run_status": "ok"
+        }
+      }
+    },
+    {
+      "episode_id": "episode-000070",
+      "observation_sha256": "76b500c2b770e1e4eda62277f5aaab7d7635456e9e05005d5552396c2cb87b10",
+      "inspected_window_s": [
+        1.0,
+        6.0
+      ],
+      "review_outcome": "model_failure_type_error",
+      "finding": "At 4–6 s, ego is in lane 3 and relative x to vehicle-0001 falls 13.364→6.906→5.002 m. Both are crashed at 6 s. Minimum ego speed across the complete episode is 12.923 m/s, far above the frozen stalled threshold of 1 m/s for 5 s. Tools’ stalled label and both LLMs’ sustained_low_speed cause are unsupported. Closing is supported after the lane entry.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "longitudinal_closing",
+        "evidence": [
+          4.0,
+          6.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000070",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              1.0,
+              6.0
+            ]
+          },
+          "evidence_iou": 0.4,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000070",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "stalled",
+            "likely_cause": "sustained_low_speed",
+            "evidence": [
+              1.0,
+              2.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000070",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "sustained_low_speed",
+            "evidence": [
+              3.0,
+              4.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        }
+      }
+    },
+    {
+      "episode_id": "episode-000127",
+      "observation_sha256": "d7a5b0e42d751c406bb27f656c361ccccc593ddb2d662024af84e0dab28b70fd",
+      "inspected_window_s": [
+        1.0,
+        6.0
+      ],
+      "review_outcome": "cause_agrees_evidence_misses",
+      "finding": "Ego stays in lane 0 during 4–6 s. Relative x to slower vehicle-0001 falls 18.006→8.439→5.000 m. All methods match closing, but both LLM evidence intervals precede the frozen 4–6 s window.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "longitudinal_closing",
+        "evidence": [
+          4.0,
+          6.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000127",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              1.0,
+              6.0
+            ]
+          },
+          "evidence_iou": 0.4,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000127",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              0.0,
+              1.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000127",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              2.0,
+              3.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        }
+      }
+    },
+    {
+      "episode_id": "episode-000027",
+      "observation_sha256": "3a29aa8a1df40d3ee172e73fb059dc8ea09cd2a16c5ab9919bed3345ae8cbe7e",
+      "inspected_window_s": [
+        5.0,
+        10.0
+      ],
+      "review_outcome": "reference_supported_with_alternative",
+      "finding": "During 8–9 s ego and vehicle-0001 occupy lane 1, relative x falls 15.492→5.625 m, with ego 29.971 versus target 20.029 m/s at 9 s. The final leftward motion accompanies collision at 10 s. Closing is supported before that motion; lateral contribution remains possible. Both LLMs match cause but cite early intervals.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "longitudinal_closing",
+        "evidence": [
+          8.0,
+          10.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000027",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              5.0,
+              10.0
+            ]
+          },
+          "evidence_iou": 0.4,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000027",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              0.0,
+              1.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000027",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              2.0,
+              3.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        }
+      }
+    },
+    {
+      "episode_id": "episode-000011",
+      "observation_sha256": "e0abb09818a4c62f6568f0eed72e0b73449ac5f34a7142f2a5edbc51282dd260",
+      "inspected_window_s": [
+        3.0,
+        8.0
+      ],
+      "review_outcome": "cause_agrees_evidence_misses",
+      "finding": "During 3–8 s both vehicles remain near y=0 m; relative x to vehicle-0000 falls 43.423→36.191→26.916→17.175→7.292→5.000 m. All methods match closing. Rules reproduce the reference 3–8 s interval; both LLMs cite 1–2 s.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "longitudinal_closing",
+        "evidence": [
+          3.0,
+          8.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000011",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              3.0,
+              8.0
+            ]
+          },
+          "evidence_iou": 1.0,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000011",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              1.0,
+              2.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000011",
+          "reference_failure": "collision",
+          "reference_cause": "longitudinal_closing",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              1.0,
+              2.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        }
+      }
+    },
+    {
+      "episode_id": "episode-000177",
+      "observation_sha256": "dd982e885524abe4148bbdc47614defe0fca7064f577deaa23e21863e44a8d65",
+      "inspected_window_s": [
+        3.0,
+        8.0
+      ],
+      "review_outcome": "primary_factor_unresolved",
+      "finding": "Ego enters lane 0 during 6–7 s toward slower vehicle-0001; relative x falls 21.099→11.882→5.008 m over 6–8 s. Lane entry and closing are both supported. The model’s closing interpretation is plausible, but does not resolve the reference’s primary-factor uncertainty.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "uncertain",
+        "evidence": [
+          6.0,
+          8.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000177",
+          "reference_failure": "collision",
+          "reference_cause": "uncertain",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              3.0,
+              8.0
+            ]
+          },
+          "evidence_iou": 0.4,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000177",
+          "reference_failure": "collision",
+          "reference_cause": "uncertain",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              1.0,
+              2.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000177",
+          "reference_failure": "collision",
+          "reference_cause": "uncertain",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              6.0,
+              7.0
+            ]
+          },
+          "evidence_iou": 0.5,
+          "run_status": "ok"
+        }
+      }
+    },
+    {
+      "episode_id": "episode-000159",
+      "observation_sha256": "183569ba0617ee8f6c3e0f54128bcdd10741030d6e2568d57fb49a564d61b261",
+      "inspected_window_s": [
+        4.0,
+        9.0
+      ],
+      "review_outcome": "reference_supported",
+      "finding": "At 8 s ego is at y=0 m, vehicle-0001 at y=4 m and only 1.433 m ahead longitudinally. Ego moves toward that lane by 9 s and both are crashed. This supports lateral conflict rather than same-lane following alone. Both LLMs return closing and early evidence. Target lateral motion at the collision sample prevents a claim of exclusive ego causation.",
+      "reference": {
+        "failure_type": "collision",
+        "likely_cause": "ego_lane_change_conflict",
+        "evidence": [
+          7.0,
+          9.0
+        ]
+      },
+      "methods": {
+        "rules": {
+          "episode_id": "episode-000159",
+          "reference_failure": "collision",
+          "reference_cause": "ego_lane_change_conflict",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "uncertain",
+            "evidence": [
+              4.0,
+              9.0
+            ]
+          },
+          "evidence_iou": 0.4,
+          "run_status": "ok"
+        },
+        "tools": {
+          "episode_id": "episode-000159",
+          "reference_failure": "collision",
+          "reference_cause": "ego_lane_change_conflict",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              2.0,
+              3.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        },
+        "summary_only": {
+          "episode_id": "episode-000159",
+          "reference_failure": "collision",
+          "reference_cause": "ego_lane_change_conflict",
+          "prediction": {
+            "failure_type": "collision",
+            "likely_cause": "longitudinal_closing",
+            "evidence": [
+              2.0,
+              3.0
+            ]
+          },
+          "evidence_iou": 0.0,
+          "run_status": "ok"
+        }
+      }
+    }
+  ]
+}

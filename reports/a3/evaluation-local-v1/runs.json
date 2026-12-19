@@ -1,0 +1,932 @@
+[
+  {
+    "episode_id": "episode-000026",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "uncertain",
+      "evidence": [
+        4.0,
+        9.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.0017403749807272106,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000026",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "ego_lane_change_conflict",
+      "evidence": [
+        8.0,
+        9.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 14109,
+    "output_tokens": 84,
+    "cost_usd": 0.0,
+    "latency_s": 48.78430508298334,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 9.0,
+            "t_end": 9.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "episode_id": "episode-000026",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        0.0,
+        9.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 943,
+    "output_tokens": 39,
+    "cost_usd": 0.0,
+    "latency_s": 3.0437274590076413,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000190",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "uncertain",
+      "evidence": [
+        0,
+        3.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.0007284169842023402,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000190",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        1.0,
+        3.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 825,
+    "output_tokens": 39,
+    "cost_usd": 0.0,
+    "latency_s": 2.772261875012191,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000190",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "ego_lane_change_conflict",
+      "evidence": [
+        1.0,
+        2.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 20504,
+    "output_tokens": 84,
+    "cost_usd": 0.0,
+    "latency_s": 129.35523783398094,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 0.0,
+            "t_end": 1.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "episode_id": "episode-000062",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "uncertain",
+      "evidence": [
+        20.0,
+        25.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.003547124972101301,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000062",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "ego_lane_change_conflict",
+      "evidence": [
+        22.0,
+        23.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 17751,
+    "output_tokens": 87,
+    "cost_usd": 0.0,
+    "latency_s": 54.55485212500207,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 25.0,
+            "t_end": 25.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "episode_id": "episode-000062",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        1.0,
+        2.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 1355,
+    "output_tokens": 39,
+    "cost_usd": 0.0,
+    "latency_s": 4.199348249996547,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000056",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "uncertain",
+      "evidence": [
+        22.0,
+        27.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.0005040839896537364,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000056",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        0.0,
+        27.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 1871,
+    "output_tokens": 40,
+    "cost_usd": 0.0,
+    "latency_s": 5.575338124996051,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000056",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        26.0,
+        27.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 28911,
+    "output_tokens": 87,
+    "cost_usd": 0.0,
+    "latency_s": 128.7591069159971,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 26.0,
+            "t_end": 27.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "episode_id": "episode-000070",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "uncertain",
+      "evidence": [
+        1.0,
+        6.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.0007748749922029674,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000070",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "stalled",
+      "likely_cause": "sustained_low_speed",
+      "evidence": [
+        1.0,
+        2.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 20008,
+    "output_tokens": 85,
+    "cost_usd": 0.0,
+    "latency_s": 83.1625758750015,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 0.0,
+            "t_end": 1.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "episode_id": "episode-000070",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "sustained_low_speed",
+      "evidence": [
+        3.0,
+        4.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 695,
+    "output_tokens": 39,
+    "cost_usd": 0.0,
+    "latency_s": 3.0432437080016825,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000127",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        1.0,
+        6.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.0025192920002155006,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000127",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        2.0,
+        3.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 655,
+    "output_tokens": 39,
+    "cost_usd": 0.0,
+    "latency_s": 1.9345566660049371,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000127",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        0.0,
+        1.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 5607,
+    "output_tokens": 84,
+    "cost_usd": 0.0,
+    "latency_s": 12.610424250015058,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 0.0,
+            "t_end": 1.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "episode_id": "episode-000027",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "uncertain",
+      "evidence": [
+        5.0,
+        10.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.00025354200624860823,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000027",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        0.0,
+        1.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 7370,
+    "output_tokens": 84,
+    "cost_usd": 0.0,
+    "latency_s": 18.492806124995695,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 0.0,
+            "t_end": 1.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "episode_id": "episode-000027",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        2.0,
+        3.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 934,
+    "output_tokens": 39,
+    "cost_usd": 0.0,
+    "latency_s": 2.690865125012351,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000011",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        3.0,
+        8.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.0009944170014932752,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000011",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        1.0,
+        2.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 795,
+    "output_tokens": 39,
+    "cost_usd": 0.0,
+    "latency_s": 2.242329083994264,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000011",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        1.0,
+        2.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 6470,
+    "output_tokens": 84,
+    "cost_usd": 0.0,
+    "latency_s": 17.05017425000551,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 0.0,
+            "t_end": 1.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "episode_id": "episode-000177",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "uncertain",
+      "evidence": [
+        3.0,
+        8.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.0009204999951180071,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000177",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        1.0,
+        2.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 6582,
+    "output_tokens": 84,
+    "cost_usd": 0.0,
+    "latency_s": 15.029583083000034,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 0.0,
+            "t_end": 1.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "episode_id": "episode-000177",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        6.0,
+        7.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 802,
+    "output_tokens": 39,
+    "cost_usd": 0.0,
+    "latency_s": 2.3706372499873396,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000159",
+    "method": "rules",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "uncertain",
+      "evidence": [
+        4.0,
+        9.0
+      ]
+    },
+    "error": null,
+    "latency_s": 0.000662417005514726,
+    "cost_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000159",
+    "method": "summary_only",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        2.0,
+        3.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 801,
+    "output_tokens": 39,
+    "cost_usd": 0.0,
+    "latency_s": 2.2411211659782566,
+    "tool_calls": []
+  },
+  {
+    "episode_id": "episode-000159",
+    "method": "tools",
+    "status": "ok",
+    "prediction": {
+      "failure_type": "collision",
+      "likely_cause": "longitudinal_closing",
+      "evidence": [
+        2.0,
+        3.0
+      ]
+    },
+    "error": null,
+    "config": {
+      "max_model_calls": 8,
+      "max_tool_calls": 6,
+      "max_output_tokens": 1024,
+      "max_repairs": 1,
+      "max_window_s": 1
+    },
+    "repairs": 0,
+    "input_tokens": 6567,
+    "output_tokens": 84,
+    "cost_usd": 0.0,
+    "latency_s": 16.142340207996313,
+    "tool_calls": [
+      {
+        "call": {
+          "id": "local-1",
+          "name": "get_episode_summary",
+          "arguments": {}
+        },
+        "status": "ok"
+      },
+      {
+        "call": {
+          "id": "local-2",
+          "name": "get_states_between",
+          "arguments": {
+            "t_start": 0.0,
+            "t_end": 1.0
+          }
+        },
+        "status": "ok"
+      }
+    ]
+  }
+]

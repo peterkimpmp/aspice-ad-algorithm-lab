@@ -30,3 +30,17 @@ Planned verification:
   excluding wall-clock timestamps and output paths.
 - Report total episodes and failed episodes by type, with at least
   20 distinct failed episodes in the acceptance collection.
+
+### SYS-002 — Compare failure-triage methods on recorded runs
+
+Derived from: STK-001
+
+The lab shall compare a threshold-only rule baseline, an LLM using at least
+two distinct observation tools per run, and a summary-only LLM ablation.
+All methods shall use the same evaluation episodes and taxonomy, with
+reference annotations unavailable during inference. Report classification,
+evidence-window alignment, cost, latency, and failed runs reproducibly.
+
+Planned verification: validate outputs and data separation, test metric edge
+cases, inspect tool-call traces, and regenerate a results table recording
+model/version, execution date, input hashes and configuration.
